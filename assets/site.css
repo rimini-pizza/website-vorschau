@@ -872,3 +872,62 @@ main:has(> .fr-ueber:last-child) + .foot { margin-top: 0; }
 .logo { display: inline-flex; align-items: center; min-height: 44px; }   /* Tippfläche 44 px, das Logo selbst bleibt gleich groß */
 @media (max-width: 560px) { .jump .jump-app { display: none; } }   /* am Handy steht „Vorbestellen“ groß oben auf der Seite */
 @media (max-width: 760px) { .drop-nav { display: none; } }   /* am Handy wischt man, die Knöpfe braucht es nur mit der Maus */
+
+/* ---- 17.12.: Standorte als helle Karten, Fotos im eigenen Format (nichts abgeschnitten) */
+.orte-sec { padding-top: calc(var(--bar) + clamp(28px, 6vh, 64px)); }
+.orte-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 32px; padding-bottom: clamp(20px, 3vw, 40px); }
+.orte-head h1 { font-size: var(--t-1); line-height: .95; letter-spacing: -.025em; margin: 0; }
+.orte-head p { margin: 0; font-size: clamp(17px, 1.5vw, 22px); color: var(--fg-2); max-width: 32ch; }
+.orte-grid { display: grid; gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px); }
+@media (min-width: 900px) { .orte-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ort-bild { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--bg-2); margin-bottom: 18px; }
+.ort-bild img { width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 50%); transition: transform 1.2s var(--ease); }
+a.ort-bild:hover img { transform: scale(1.025); }
+.ort-no { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--fg-2); }
+.ort h2 { font-size: var(--t-3); font-weight: 300; line-height: 1; letter-spacing: -.02em; margin: 0 0 10px; }
+.ort-adr, .ort-zeit { margin: 0; font-size: 16px; line-height: 1.45; color: var(--fg-2); }
+.ort .status { font-size: 15px; margin: 8px 0 0; }
+.ort-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 22px; margin: 6px 0 0; padding: 0; }
+.ort-links a { color: var(--fg); font-weight: 600; display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.ort-links a:hover { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.ort-links a.ext::after { content: "\2197"; margin-left: .3em; text-decoration: none; }
+
+/* ---- 17.12.: Über uns, Community-Kacheln, Abschluss */
+.tiles.community .t-img { aspect-ratio: 4 / 5; }
+.tiles-sec > p .go, .tiles-sec > p { margin-top: clamp(20px, 2.5vw, 32px); }
+.geschichte .s-img, .italien .s-img { aspect-ratio: 3 / 2; }
+.weiter { padding-top: var(--sec); }
+.weiter h2 { font-size: var(--t-2); line-height: 1.02; letter-spacing: -.02em; margin-bottom: clamp(20px, 3vw, 36px); }
+.weiter-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
+.weiter-liste a { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 12px; padding: clamp(16px, 2vw, 24px) 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+@media (min-width: 760px) { .weiter-liste a { grid-template-columns: 56px minmax(0, 1fr) auto; align-items: baseline; } }
+.weiter-liste .w-no { font-size: 13px; font-weight: 600; color: var(--fg-2); }
+.weiter-liste .w-t { font-size: clamp(22px, 2.4vw, 34px); font-weight: 300; letter-spacing: -.02em; }
+.weiter-liste .w-o { color: var(--fg-2); font-size: 16px; }
+@media (max-width: 759px) { .weiter-liste .w-o { grid-column: 2; } }
+.weiter-liste a:hover .w-t { color: var(--red); }
+
+/* ---- 17.12.: dunkle Blöcke heller ins Design holen */
+.drop-dunkel { background: var(--bg-2); color: var(--fg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.drop-dunkel .drop-head { color: var(--fg); }
+.drop-dunkel .drop-u { color: var(--fg-2); }
+.ev-anfrage { background: var(--bg-2); color: var(--fg); border-top: 1px solid var(--line); }
+.ev-anfrage .muted-on { color: var(--fg-2); }
+.ev-anfrage .tk-btn.hell { background: var(--fg); color: var(--bg); }
+
+/* ---- 17.12.: Shop-Teaser */
+.shop-teaser { padding-top: var(--sec); }
+.shop-teaser .st-in { display: grid; gap: 20px 48px; align-items: center; border-top: 1px solid var(--fg); padding-top: clamp(24px, 3vw, 40px); }
+@media (min-width: 900px) { .shop-teaser .st-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+.shop-teaser h2 { font-size: var(--t-2); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 14px; }
+.shop-teaser p { margin: 0 0 10px; max-width: 42ch; }
+.shop-teaser .st-bilder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+.shop-teaser .st-bilder img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--paper); }
+.drop-dunkel .txtbtn { color: var(--fg); }
+.page-head .lead + .lead { margin-top: 10px; }\n.shop-teaser .ort-no { margin: 0 0 8px; }
+
+/* ---- 17.12.: Gründerfoto im Abschnitt „Erfan und Lukas.“ größer */
+@media (min-width: 900px) {
+  .split2.geschichte { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px clamp(32px, 4vw, 64px); }
+}
+.geschichte .s-img img { object-position: 50% 40%; }
