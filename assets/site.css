@@ -891,11 +891,23 @@ a.ort-bild:hover img { transform: scale(1.025); }
 .ort-links a { color: var(--fg); font-weight: 600; display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 .ort-links a:hover { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 .ort-links a.ext::after { content: "\2197"; margin-left: .3em; text-decoration: none; }
+/* Nebeneinander: Foto, Nummer, Titel, Adresse, Zeiten, Status und Links je auf einer Linie, auch wenn ein Text kürzer ist. */
+@media (min-width: 900px) {
+  .orte-grid { row-gap: 0; }   /* der Zeilenabstand des Rasters gilt sonst zwischen Foto, Titel und Status */
+  .ort { display: grid; grid-template-rows: subgrid; grid-row: span 7; align-items: start; }
+  .ort .status:empty { display: block; }   /* sonst fällt die Zeile weg, bevor das Skript den Status schreibt */
+}
 
 /* ---- 17.12.: Über uns, Community-Kacheln, Abschluss */
+/* Gruppenfotos quer, Porträts hoch: Spalten im selben Verhältnis, damit die Reihe eine Höhe hat und niemand am Rand fehlt. */
+.tiles.community { grid-template-columns: 5fr 3fr; }
+.tiles.community > li { min-width: 0; }
 .tiles.community .t-img { aspect-ratio: 4 / 5; }
+.tiles.community .t-img.quer { aspect-ratio: 4 / 3; }
+@media (min-width: 900px) { .tiles.community { grid-template-columns: 5fr 3fr 5fr 3fr; } }
 .tiles-sec > p .go, .tiles-sec > p { margin-top: clamp(20px, 2.5vw, 32px); }
 .geschichte .s-img, .italien .s-img { aspect-ratio: 3 / 2; }
+.split2.italien { padding-bottom: var(--sec); }   /* Weißraum vor dem Vollbildfoto darunter */
 .weiter { padding-top: var(--sec); }
 .weiter h2 { font-size: var(--t-2); line-height: 1.02; letter-spacing: -.02em; margin-bottom: clamp(20px, 3vw, 36px); }
 .weiter-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
