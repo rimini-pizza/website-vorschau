@@ -66,7 +66,7 @@ html.pr-html, .pr { height: 100%; overflow: hidden; }
 .mo p, .mo address { margin: 0 0 4px; }
 .mo-h a { font-weight: 600; text-decoration: none; }
 .mo .status { font-size: 14px; }
-.mo-k { max-width: 44ch; margin: 22px 0 0; font-size: 15px; color: var(--light-82); }
+.mo-k { max-width: 66ch; margin: 22px 0 0; font-size: 15px; color: var(--light-82); }
 .pr .menu .small { margin-top: 18px; margin-bottom: auto; justify-content: center; gap: 0 22px; font-size: 15px; }
 @media (min-aspect-ratio: 1/1) { .pr .menu { left: 50%; } }
 /* Handy (Erfan 25.11.: „so wäre es super“): Hafen und Kaiserdom nebeneinander, etwas kleiner; untereinander nur unter 360 px */
@@ -75,6 +75,8 @@ html.pr-html, .pr { height: 100%; overflow: hidden; }
 /* Handy und Hochformat (Erfan 25.11.): Menü ist mittig, also die Adressen und Zeiten auch mittig, sonst zwei Achsen */
 @media (max-aspect-ratio: 1/1) { .mo { text-align: center; } }
 .mo-k a { white-space: nowrap; }   /* „E-Mail“ nicht am Bindestrich umbrechen */
+.mo-z { display: block; }   /* 18.12. Korrektur-PDF Foto 2: E-Mail-Satz und App-Satz je eine eigene Zeile */
+.mo-s { display: inline-block; }   /* am Handy bricht die Frage als Ganzes um, „Schreib uns eine E-Mail.“ steht dann geschlossen darunter */
 
 /* ---------- Auftakt: Video bildschirmfüllend, Logo darüber, „Überspringen“ oben rechts */
 .pr-intro { display: none; position: fixed; inset: 0; z-index: 130; background: var(--black); transition: opacity .6s var(--ease); }
@@ -173,3 +175,10 @@ html.pr-html, .pr { height: 100%; overflow: hidden; }
 /* Handy quer: zu flach für Foto und Text untereinander, daher nur Text */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .ev { grid-template-columns: minmax(0, 1fr); min-height: 0; width: min(620px, calc(100vw - 24px)); max-height: calc(100svh - 24px); } .ev-ph { display: none; } .ev-tx { padding: 20px 24px; gap: 16px; } .ev-h { font-size: 30px; margin-bottom: 8px; } .ev-k { margin-bottom: 6px; } .ev-p { font-size: 15px; } .ev-orte li { padding: 6px 0; font-size: 15px; } .ev-btn { width: auto; min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .ev-snow { animation: none; } .ev, .ev-bg { transition: none; } }
+/* 18.12. Korrektur-PDF Foto 1: „Weihnachtsfeier“ brach bei schmaler Textspalte mitten im Wort um („Weihnachtsfeie / r“).
+   Die Textspalte ist jetzt ein Container; die Überschrift wird nie breiter, als „Weihnachtsfeier“ in eine Zeile passt (Faktor gemessen). */
+.ev-tx > div:first-child { container-type: inline-size; }
+.ev-h { hyphens: manual; }
+/* Breite von „Weihnachtsfeier“ je px Schriftgröße (Light, -.02em), gemessen 18.12.: Founders Grotesk 5.97, Helvetica Neue 6.52, Arial 6.85, Poppins 7.92.
+   Auf github.io fehlt Founders (Lizenz nur für die eigene Domain), dann greift die Ersatzschrift: deshalb der breiteste Wert. */
+.ev-h .ev-w { display: block; font-size: min(1em, calc((100cqi - 32px) / var(--ev-wort, 7.92))); }

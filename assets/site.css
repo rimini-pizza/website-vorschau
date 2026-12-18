@@ -365,6 +365,7 @@ main:has(> .photo:last-child) + .foot { margin-top: 0; }   /* nach einer Fotostr
 .stage.menu-stage .media img { object-position: 50% 46%; }
 .stage.menu-stage h1 { max-width: none; font-size: var(--t-1); }
 .stage.menu-stage .lead { margin: 0; max-width: 32ch; }
+.stage.menu-stage .lead + p { margin-top: clamp(20px, 2.6vw, 32px); }   /* 18.12. Korrektur-PDF Foto 3: App-Knopf nicht direkt unter der Unterzeile */
 @media (max-width: 760px) { .stage.menu-stage { min-height: 58svh; } }
 .mmeta { display: grid; gap: 8px 64px; padding-top: clamp(28px, 4vw, 48px); padding-bottom: 8px; }
 @media (min-width: 900px) { .mmeta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
@@ -660,8 +661,10 @@ body.hdr-show .jump { transform: translateY(var(--bar)); }
 .mo p, .mo address { margin: 0 0 4px; }
 .mo-h a { font-weight: 600; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
 .mo .status { font-size: 14px; }
-.mo-k { max-width: 44ch; margin: 22px 0 0; font-size: 15px; color: var(--fg-2); }
+.mo-k { max-width: 66ch; margin: 22px 0 0; font-size: 15px; color: var(--fg-2); }
 .mo-k a { white-space: nowrap; display: inline-flex; min-height: 44px; align-items: center; }
+.mo-z { display: block; }   /* 18.12. Korrektur-PDF Foto 2: E-Mail-Satz und App-Satz je eine eigene Zeile */
+.mo-s { display: inline-block; }   /* am Handy bricht die Frage als Ganzes um, „Schreib uns eine E-Mail.“ steht dann geschlossen darunter */
 .menu .small { margin-top: auto; padding-top: 24px; }
 @media (max-width: 420px) { .mo { gap: 14px 16px; font-size: 14px; } .mo .status { font-size: 13px; } }
 @media (max-width: 359px) { .mo { grid-template-columns: minmax(0, 1fr); } }
@@ -883,6 +886,7 @@ main:has(> .fr-ueber:last-child) + .foot { margin-top: 0; }
 @media (max-width: 560px) { .jump .jump-app { display: none; } }   /* am Handy steht „Vorbestellen“ groß oben auf der Seite */
 @media (max-width: 760px) { .drop-nav { display: none; } }   /* am Handy wischt man, die Knöpfe braucht es nur mit der Maus */
 
+/* ======== 17.12. vom Team im Vorschau-Repo (PR #1 und #2), am 18.12. hier übernommen (unverändert, nur ein \n als echter Zeilenumbruch) */
 /* ---- 17.12.: Standorte als helle Karten, Fotos im eigenen Format (nichts abgeschnitten) */
 .orte-sec { padding-top: calc(var(--bar) + clamp(28px, 6vh, 64px)); }
 .orte-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 32px; padding-bottom: clamp(20px, 3vw, 40px); }
