@@ -131,12 +131,24 @@ address { font-style: normal; }
 .top.hell, .top.scrolled, .top.hell .logo, .top.hell .nav a, .top.hell .menu-btn, .top.scrolled .logo, .top.scrolled .nav a, .top.scrolled .menu-btn { color: var(--fg); text-shadow: none; }
 .top.hell .logo svg, .top.scrolled .logo svg { filter: none; }
 .menu-btn { display: none; background: none; border: 0; padding: 0; cursor: pointer; }
+/* DE / EN: zwei Buchstaben, aktuelle Sprache unterstrichen, gleiche Höhe wie die Navigation */
+.lang { display: inline-flex; align-items: center; gap: .38em; flex: none; font-weight: 600; letter-spacing: .08em; font-size: 16px; }
+.lang a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.nav .lang a { background: none; letter-spacing: .08em; text-shadow: inherit; }
+.lang a[aria-current="page"] { text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1px; }
+.lang a:hover { text-decoration: underline; text-underline-offset: .28em; }
+.lang a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.lang [aria-hidden="true"] { opacity: .55; }
+.top.hell .lang, .top.scrolled .lang { color: var(--fg); text-shadow: none; }
 @media (max-width: 760px) {
   .logo svg { width: 84px; }
   .nav, .nav ul { gap: 18px; }
   .nav .wide { display: none; }
-  .nav a, .menu-btn { font-size: 15px; letter-spacing: .01em; }
+  .nav a, .menu-btn, .lang { font-size: 15px; letter-spacing: .01em; }
+  .lang { letter-spacing: .06em; }
   .menu-btn { display: inline-flex; }
+  /* Mit Sprachumschaltung: Logo, DE / EN, Menü. Die Seitennamen stecken im Menü, sonst bricht die Zeile. */
+  .nav:has(.lang) > ul { display: none; }
 }
 
 /* Menü auf dem Handy: ganze Fläche, große Schrift */
@@ -368,6 +380,7 @@ main:has(> .photo:last-child) + .foot { margin-top: 0; }   /* nach einer Fotostr
 .stage.menu-stage .lead + p { margin-top: clamp(20px, 2.6vw, 32px); }   /* 18.12. Korrektur-PDF Foto 3: App-Knopf nicht direkt unter der Unterzeile */
 @media (max-width: 760px) { .stage.menu-stage { min-height: 58svh; } }
 .mmeta { display: grid; gap: 8px 64px; padding-top: clamp(28px, 4vw, 48px); padding-bottom: 8px; }
+.mmeta .full { grid-column: 1 / -1; }
 @media (min-width: 900px) { .mmeta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .mmeta p { margin: 0; }
 .muted { color: var(--fg-2); }

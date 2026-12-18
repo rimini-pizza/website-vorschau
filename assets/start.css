@@ -53,8 +53,9 @@ html.pr-html, .pr { height: 100%; overflow: hidden; }
 /* ---------- „Menü“ oben rechts, sonst nichts in der Kopfzeile */
 .pr .top::before { display: none; }
 .pr .top.hide { transform: none; }
-.pr .top-in { justify-content: flex-end; height: auto; padding: 14px var(--gut); }
-.pr .menu-btn { display: inline-flex; text-shadow: 0 1px 10px var(--shade-55), 0 0 2px var(--shade-35); }
+.pr .top-in { justify-content: flex-end; height: auto; padding: 14px var(--gut); gap: 22px; }
+.pr .menu-btn, .pr .lang { display: inline-flex; color: var(--paper); text-shadow: 0 1px 10px var(--shade-55), 0 0 2px var(--shade-35); }
+@media (max-width: 760px) { .pr .top-in { gap: 16px; } .pr .lang { font-size: 14px; } }
 
 /* Menü: über der rechten Hälfte, dahinter läuft das Video gedämpft */
 .pr .menu { isolation: isolate; overflow-y: auto; justify-content: flex-start; align-items: center; text-align: center; padding: 72px var(--gut) 28px; background: var(--black); }

@@ -45,13 +45,24 @@ document.documentElement.classList.add('js');
   }
   function stateOf(hours, now) {
     var today = slotAt(hours, now, 0);
-    if (today && now.min < toMin(today.von)) return { s: 'later', t: 'Heute ab ' + label(today.von) + ' Uhr geöffnet' };
-    if (today && now.min < toMin(today.bis)) return { s: 'open', t: 'Jetzt geöffnet bis ' + label(today.bis) + ' Uhr' };
+    if (today && now.min < toMin(today.von)) return { s: 'later', t: hoursText('later', label(today.von)) };
+    if (today && now.min < toMin(today.bis)) return { s: 'open', t: hoursText('open', label(today.bis)) };
     for (var k = 1; k <= 14; k++) {
       var next = slotAt(hours, now, k);
-      if (next) return { s: 'closed', t: 'Jetzt geschlossen. ' + (k === 1 ? 'Morgen' : 'Wieder') + ' ab ' + label(next.von) + ' Uhr' };
+      if (next) return { s: 'closed', t: hoursText('closed', label(next.von), k === 1) };
     }
     return null;
+  }
+  var en = document.documentElement.lang === 'en';
+  function hoursText(kind, hh, tomorrow) {
+    if (en) {
+      if (kind === 'later') return 'Open today from ' + hh;
+      if (kind === 'open') return 'Open now until ' + hh;
+      return 'Closed now. ' + (tomorrow ? 'Tomorrow' : 'Back') + ' from ' + hh;
+    }
+    if (kind === 'later') return 'Heute ab ' + hh + ' Uhr geöffnet';
+    if (kind === 'open') return 'Jetzt geöffnet bis ' + hh + ' Uhr';
+    return 'Jetzt geschlossen. ' + (tomorrow ? 'Morgen' : 'Wieder') + ' ab ' + hh + ' Uhr';
   }
   var now = berlinNow();
   document.querySelectorAll('[data-hours]').forEach(function (el) {
@@ -114,8 +125,9 @@ document.documentElement.classList.add('js');
   function wire(video, box) {
     var pause = box.querySelector('[data-pause]'), sound = box.querySelector('[data-sound]');
     function sync() {
-      if (pause) pause.textContent = video.paused ? 'Abspielen' : 'Pause';
-      if (sound) { sound.textContent = video.muted ? 'Ton an' : 'Ton aus'; sound.setAttribute('aria-pressed', video.muted ? 'false' : 'true'); }
+      var enVid = document.documentElement.lang === 'en';
+      if (pause) pause.textContent = video.paused ? (enVid ? 'Play' : 'Abspielen') : 'Pause';
+      if (sound) { sound.textContent = video.muted ? (enVid ? 'Sound on' : 'Ton an') : (enVid ? 'Sound off' : 'Ton aus'); sound.setAttribute('aria-pressed', video.muted ? 'false' : 'true'); }
     }
     if (pause) pause.addEventListener('click', function () { video.dataset.user = '1'; if (video.paused) video.play(); else video.pause(); });
     if (sound) sound.addEventListener('click', function () { video.muted = !video.muted; if (!video.muted && video.paused) video.play(); sync(); });
