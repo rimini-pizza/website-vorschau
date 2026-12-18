@@ -1,0 +1,175 @@
+/* Startseite (seit 24.11.2026, von Erfan freigegeben) · genau wie pedrazziniyacht.com
+   Zwei Spalten links und rechts, jede 50 % breit und bildschirmhoch. Jede scrollt für sich, in normaler Richtung und endlos
+   (Mausrad oder Finger über der Spalte). Desktop: jedes Bild bildschirmhoch. Hochformat (Handy): Bilder im Format 4:5, mehrere untereinander.
+   Steht eine Reihe in beiden Spalten auf gleicher Höhe, gehören die Bilder zusammen; ein Foto über beide Hälften wird dann ganz.
+   Logo fest in der Mitte, „Menü“ oben rechts, Pfeile unten verschwinden, sobald die Spalte bewegt wurde. Keine Fußzeile: Adressen,
+   Zeiten und Rechtliches stehen im Menü. Liegt über site.css und gilt nur für die Startseite index.html. Die Startseite v3 liegt in archiv/v3/. */
+
+/* Die Startseite bleibt dunkel (Erfan 25.11.: „Startseite so lassen“): die hellen Farben aus site.css hier zurücksetzen */
+html.pr-html { --bg: #12100E; --bg-2: #1B1815; --fg: #F3EFE8; --fg-2: #BDB5A9; --line: rgba(243, 239, 232, .16); }
+html.pr-html, .pr { height: 100%; overflow: hidden; }
+/* Logobreite als Wert: Der Slogan im Auftakt richtet sich danach, damit er nie ins Logo rutscht (Fehler vom 24.11. im Hochformat) */
+.pr { --logo-w: clamp(170px, 20vw, 300px); }
+@media (max-aspect-ratio: 1/1) { .pr { --logo-w: min(54vw, 340px); } }
+.pr { background: var(--black); }
+.pr-vh { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Spalten */
+.pr-cols { position: fixed; inset: 0; display: flex; }
+.pr-col { position: relative; width: 50%; height: 100%; overflow-x: hidden; overflow-y: scroll; scrollbar-width: none; overscroll-behavior: contain; }
+.pr-col::-webkit-scrollbar { display: none; }
+.pr-col:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
+.pr-t { position: relative; margin: 0; height: 100vh; height: 100dvh; overflow: hidden; background: var(--g, var(--bg-2)); }
+@media (max-aspect-ratio: 1/1) { .pr-t { width: 100%; height: var(--tile-h, auto); aspect-ratio: 4 / 5; } }   /* --tile-h setzt start.js: ungerade Zahl ganzer Reihen je Bildschirm. Breite fest 100 %, sonst rechnet aspect-ratio die Breite aus der Höhe und die Kachel füllt die Spalte nicht */
+.pr-t img { width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 50%); }
+/* Ein Foto über beide Spalten: jede Spalte zeigt ihre Hälfte desselben Bildes */
+.pr-halb img { position: absolute; top: 0; left: 0; width: 200%; max-width: none; }
+.pr-r .pr-halb img { left: -100%; }
+
+/* Bildzeilen: Pizza mit Name und Preis auf dem hellen Grund, Standort mit Link */
+.pr-t figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: clamp(12px, 2.4vw, 36px); font-size: clamp(14px, 1.4vw, 20px); line-height: 1.2; }
+.pr-pz figcaption { color: var(--black); }
+/* Pizzen immer ganz: ist die Kachel breiter als das Studiofoto (4:5), steht das Foto ganz darin, der Rand hat die gemessene Grundfarbe --g */
+.pr-pz { container-type: size; }
+@container (min-aspect-ratio: 4/5) { .pr-pz img { width: auto; max-width: none; height: 100%; aspect-ratio: 1122 / 1402; margin-inline: auto; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); } }   /* Bildkasten = Foto, Ränder laufen in --g aus */
+@container (max-aspect-ratio: 4/5) { .pr-pz img { position: absolute; inset: 0; width: 100%; height: auto; max-height: 100%; margin: auto; object-fit: contain; -webkit-mask-image: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); } }   /* 18.12.: Kachel schmaler als 4:5 (Fenster schmaler als 16:10) → Foto an der Breite, senkrecht mittig auf --g, nie seitlich angeschnitten */
+.pr-preis { font-variant-numeric: tabular-nums; }
+.pr-ort figcaption { justify-content: flex-start; color: var(--paper); background: linear-gradient(0deg, var(--shade-55), var(--shade-0)); padding-top: 48px; }
+.pr-ort figcaption a { font-weight: 600; color: var(--paper); text-decoration: none; display: inline-flex; min-height: 44px; align-items: flex-end; }
+.pr-ort figcaption a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.pr-ort figcaption span { color: var(--light-82); }
+@media (max-aspect-ratio: 1/1) { .pr-t figcaption { font-size: 13px; padding: 10px 12px; } .pr-ort figcaption { padding-top: 18px; padding-bottom: 4px; } }
+
+/* ---------- Logo fest in der Mitte, weiß wie bei Pedrazzini. Ein weicher Schatten hält es auf den hellen Pizzafotos lesbar. */
+.pr-logo { position: fixed; left: 50%; top: 50%; z-index: 140; width: var(--logo-w); color: var(--paper); transform: translate(-50%, -50%); pointer-events: none; }
+.pr-logo svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 1px 14px var(--shade-45)) drop-shadow(0 0 2px var(--shade-25)); }
+
+/* Pfeile unten in jeder Spalte */
+.pr-arrow { position: fixed; bottom: 26px; z-index: 120; width: 14px; height: 14px; border-right: 1.5px solid var(--paper); border-bottom: 1.5px solid var(--paper); transform: translateX(-50%) rotate(45deg); filter: drop-shadow(0 0 6px var(--shade-55)); pointer-events: none; transition: opacity .3s linear; }
+.pr-arrow-l { left: 25%; }
+.pr-arrow-r { left: 75%; }
+.pr-arrow.hide { opacity: 0; }
+
+/* ---------- „Menü“ oben rechts, sonst nichts in der Kopfzeile */
+.pr .top::before { display: none; }
+.pr .top.hide { transform: none; }
+.pr .top-in { justify-content: flex-end; height: auto; padding: 14px var(--gut); }
+.pr .menu-btn { display: inline-flex; text-shadow: 0 1px 10px var(--shade-55), 0 0 2px var(--shade-35); }
+
+/* Menü: über der rechten Hälfte, dahinter läuft das Video gedämpft */
+.pr .menu { isolation: isolate; overflow-y: auto; justify-content: flex-start; align-items: center; text-align: center; padding: 72px var(--gut) 28px; background: var(--black); }
+.pr .menu .close { top: 14px; right: var(--gut); }
+.pr-menu-vid { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+.pr .menu .big { margin-top: auto; }   /* mittig, solange Platz ist; bei wenig Höhe oben beginnen statt oben abgeschnitten */
+.pr .menu .big a { font-size: clamp(36px, 4.2vw, 64px); }
+.mo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 36px; margin-top: clamp(28px, 6vh, 64px); text-align: left; font-size: 15px; line-height: 1.45; }
+.mo p, .mo address { margin: 0 0 4px; }
+.mo-h a { font-weight: 600; text-decoration: none; }
+.mo .status { font-size: 14px; }
+.mo-k { max-width: 44ch; margin: 22px 0 0; font-size: 15px; color: var(--light-82); }
+.pr .menu .small { margin-top: 18px; margin-bottom: auto; justify-content: center; gap: 0 22px; font-size: 15px; }
+@media (min-aspect-ratio: 1/1) { .pr .menu { left: 50%; } }
+/* Handy (Erfan 25.11.: „so wäre es super“): Hafen und Kaiserdom nebeneinander, etwas kleiner; untereinander nur unter 360 px */
+@media (max-width: 420px) { .mo { gap: 14px 16px; font-size: 14px; } .mo .status { font-size: 13px; } }
+@media (max-width: 359px) { .mo { grid-template-columns: minmax(0, 1fr); } }
+/* Handy und Hochformat (Erfan 25.11.): Menü ist mittig, also die Adressen und Zeiten auch mittig, sonst zwei Achsen */
+@media (max-aspect-ratio: 1/1) { .mo { text-align: center; } }
+.mo-k a { white-space: nowrap; }   /* „E-Mail“ nicht am Bindestrich umbrechen */
+
+/* ---------- Auftakt: Video bildschirmfüllend, Logo darüber, „Überspringen“ oben rechts */
+.pr-intro { display: none; position: fixed; inset: 0; z-index: 130; background: var(--black); transition: opacity .6s var(--ease); }
+.js:not(.pr-seen) .pr-intro { display: block; }
+.pr-intro.out { display: block; opacity: 0; pointer-events: none; }
+.pr-intro video { width: 100%; height: 100%; object-fit: cover; }
+.pr-intro::after { content: ""; position: absolute; inset: 0; background: var(--shade-30); pointer-events: none; }
+.pr-slogan { position: absolute; left: 0; right: 0; top: calc(50% + var(--logo-w) * .1412 + clamp(14px, 2.4vh, 26px)); z-index: 1; margin: 0; padding: 0 var(--gut); text-align: center; color: var(--paper); font-weight: 300; font-size: var(--t-4); line-height: 1.2; text-shadow: 0 1px 16px var(--shade-45); }
+/* 18.12.: „Ton an“ neben „Überspringen“, das Video startet weiter stumm */
+.pr-ctl { position: absolute; top: 14px; right: var(--gut); z-index: 2; display: flex; gap: clamp(18px, 2.4vw, 32px); margin: 0; }
+.pr-ctl .txtbtn { color: var(--paper); text-shadow: 0 1px 10px var(--shade-55); }
+.pr-ctl .txtbtn:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+
+/* Event-Fenster der Startseite (seit 24.11.2026, Erfan: „Für die neue Seite“). Eine Quelle für beide Fassungen:
+   build.py hängt diese Datei an vorschau/assets/start.css und an die Stile des Wix-Elements rimini-start.
+   Nutzt die Variablen der Seite (--bg, --fg, --fg-2, --line, --red, --paper, --black, --gut, --ease, --sans, --shade-45). */
+.ev-wrap { --ev-rot-tief: #9E241E; }
+.ev-wrap[hidden] { display: none; }
+.ev-bg { position: fixed; inset: 0; z-index: 300; background: rgba(6, 5, 4, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .4s var(--ease); }
+.ev { position: fixed; z-index: 301; left: 50%; top: 50%; width: min(1040px, calc(100vw - 2 * var(--gut))); min-height: min(600px, calc(100svh - 96px)); max-height: calc(100svh - 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--bg); color: var(--fg); font-family: var(--sans); font-weight: 300; border: 1px solid var(--line); box-shadow: 0 40px 120px -40px var(--black); transform: translate(-50%, -47%); opacity: 0; transition: transform .6s var(--ease), opacity .4s var(--ease); }
+.ev:focus { outline: none; }
+.ev-on .ev-bg { opacity: 1; }
+.ev-on .ev { transform: translate(-50%, -50%); opacity: 1; }
+.ev-ph { position: relative; margin: 0; overflow: hidden; isolation: isolate; background: var(--bg-2); }
+.ev-ph img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 72%; }
+.ev-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 9, 8, 0) 55%, rgba(10, 9, 8, .55)); }
+/* Schnee nur in der Weihnachtsfassung: ruhig und langsam, wie die Rimini Weihnachtsmotive */
+.ev-snow { position: absolute; inset: -240px 0 0 0; z-index: 1; pointer-events: none; opacity: .75;
+  background-image: radial-gradient(2px 2px at 20px 30px, var(--paper) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 90px 120px, var(--paper) 50%, transparent 51%), radial-gradient(2.5px 2.5px at 160px 60px, var(--paper) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 210px 180px, var(--paper) 50%, transparent 51%), radial-gradient(2px 2px at 60px 200px, var(--paper) 50%, transparent 51%), radial-gradient(1px 1px at 130px 220px, var(--paper) 50%, transparent 51%);
+  background-size: 240px 240px; animation: ev-fall 36s linear infinite; }
+@keyframes ev-fall { to { transform: translateY(240px); } }
+.ev[data-s="jahr"] .ev-snow, .ev[data-s="jahr"] .ev-w, .ev[data-s="weihnachten"] .ev-j { display: none; }
+/* Das Gesicht (.ev-f) ist kein Kasten, Foto und Text sind die zwei Spalten. Santa Run am 16.12.2026 ausgebaut. */
+.ev-f { display: contents; }
+.ev-ort { position: absolute; z-index: 2; left: clamp(20px, 2.4vw, 32px); bottom: clamp(16px, 2vw, 28px); margin: 0; font-size: 16px; color: var(--paper); }
+.ev-tx { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(28px, 4vw, 56px); overflow: auto; }
+.ev-k { margin: 0 0 18px; font-size: 16px; color: var(--fg-2); }
+.ev-h { margin: 0 0 20px; padding-right: 32px; font-family: var(--sans); font-weight: 300; font-size: clamp(36px, 4vw, 60px); line-height: 1.02; letter-spacing: -.02em; overflow-wrap: break-word; min-width: 0; }
+.ev-p { margin: 0; max-width: 38ch; font-size: 18px; line-height: 1.5; color: var(--fg); }
+.ev-orte { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ev-orte li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+.ev-orte li { white-space: nowrap; }
+.ev-orte span { color: var(--fg-2); text-align: right; white-space: normal; }   /* Bezeichnung bleibt auf einer Zeile, der Wert rechts darf umbrechen */
+.ev-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.ev-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; background: var(--red); color: var(--paper); font-weight: 600; font-size: 17px; text-decoration: none; transition: background-color .25s var(--ease); }
+.ev .ev-btn { color: var(--paper); }
+.ev-btn:hover { background: var(--ev-rot-tief); }
+.ev-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.ev-go { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-weight: 600; font-size: 17px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.ev-go::after { content: "\2192"; margin-left: .4em; display: inline-block; transition: transform .35s var(--ease); }
+.ev-go:hover { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.ev-go:hover::after { transform: translateX(4px); }
+.ev-go:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.ev-note { flex-basis: 100%; margin: 0; font-size: 15px; color: var(--fg-2); }
+.ev-x { position: absolute; z-index: 3; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--fg); cursor: pointer; }
+.ev-x:hover { color: var(--paper); }
+.ev-x:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
+.ev-x svg { width: 22px; height: 22px; }
+/* Handy und Hochformat: Foto oben quer, Text darunter; am Handy Knopf über die volle Breite */
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .ev { width: min(620px, calc(100vw - 24px)); min-height: 0; max-height: calc(100svh - 24px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .ev-ph { aspect-ratio: 16 / 9; max-height: 24svh; width: 100%; }   /* 17.12.: am Handy kompakter (Erfan) */
+  .ev-tx { padding: 18px 18px 16px; gap: 14px; }
+  .ev-k { margin-bottom: 6px; font-size: 14px; }
+  .ev-h { font-size: clamp(28px, 8vw, 36px); margin-bottom: 8px; padding-right: 0; }
+  .ev-p { font-size: 15px; line-height: 1.42; }
+  .ev-orte li { font-size: 15px; padding: 7px 0; }
+  .ev-note { font-size: 13px; }
+  .ev-btn { width: 100%; }
+  .ev-x { top: 8px; right: 8px; color: var(--paper); background: var(--shade-45); }
+}
+@media (min-width: 600px) { .ev-btn { width: auto; } }
+/* kleine Handys (iPhone SE und ähnlich): Foto flacher, Abstände enger, damit der Knopf ohne Scrollen sichtbar bleibt */
+@media (max-height: 740px) and (max-aspect-ratio: 1/1) { .ev-ph { max-height: 22svh; } .ev-tx { padding: 16px 18px 16px; gap: 14px; } .ev-k { margin-bottom: 6px; font-size: 14px; } .ev-h { font-size: clamp(28px, 8vw, 34px); margin-bottom: 8px; } .ev-p { font-size: 15px; line-height: 1.42; } .ev-orte li { padding: 7px 0; font-size: 14px; } .ev-btn { min-height: 46px; } .ev-act { gap: 4px 20px; } .ev-note { font-size: 13px; } }
+/* 18.12. Handy (Erfan: „noch kompakter, nicht fast der ganze Bildschirm“): flaches Foto, Orte nebeneinander, Knopf und Link in einer Zeile,
+   der Hinweis entfällt (die E-Mail fragt Standort, Datum und Gästezahl schon ab). Ziel: gut die Hälfte des Bildschirms. */
+@media (max-width: 599px) and (max-aspect-ratio: 1/1) {
+  .ev { width: calc(100vw - 24px); }
+  .ev-ph { aspect-ratio: auto; height: clamp(84px, 14svh, 128px); max-height: none; }
+  .ev-ph img { object-position: 50% 62%; }
+  .ev-ort { font-size: 13px; bottom: 10px; left: 14px; }
+  .ev-tx { padding: 14px 16px 16px; gap: 12px; }
+  .ev-k { margin-bottom: 4px; font-size: 13px; }
+  .ev-h { font-size: clamp(25px, 7vw, 30px); margin-bottom: 6px; }
+  .ev-p { font-size: 15px; line-height: 1.4; }
+  .ev-orte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .ev-orte li { display: block; white-space: normal; padding: 8px 0; font-size: 14px; line-height: 1.3; }
+  .ev-orte span { display: block; text-align: left; font-size: 13px; }
+  .ev-act { flex-wrap: nowrap; gap: 8px 20px; }
+  .ev-btn { width: auto; min-height: 46px; padding: 0 24px; font-size: 16px; }
+  .ev-go { font-size: 16px; }
+  .ev-note { display: none; }
+  .ev-x { top: 4px; right: 4px; }
+}
+@media (max-width: 599px) and (max-aspect-ratio: 1/1) and (max-height: 620px) { .ev-ph { display: none; } .ev-x { color: var(--fg); background: none; } }
+/* Handy quer: zu flach für Foto und Text untereinander, daher nur Text */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .ev { grid-template-columns: minmax(0, 1fr); min-height: 0; width: min(620px, calc(100vw - 24px)); max-height: calc(100svh - 24px); } .ev-ph { display: none; } .ev-tx { padding: 20px 24px; gap: 16px; } .ev-h { font-size: 30px; margin-bottom: 8px; } .ev-k { margin-bottom: 6px; } .ev-p { font-size: 15px; } .ev-orte li { padding: 6px 0; font-size: 15px; } .ev-btn { width: auto; min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .ev-snow { animation: none; } .ev, .ev-bg { transition: none; } }
