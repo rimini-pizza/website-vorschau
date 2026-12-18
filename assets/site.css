@@ -601,18 +601,21 @@ body.hdr-show .jump { transform: translateY(var(--bar)); }
 @media (prefers-reduced-motion: reduce) { .fr-city .c, .fr-dot span, .fr-submit { transition: none; } }
 .stage .media picture { display: block; width: 100%; height: 100%; }   /* Bild mit eigener Handyfassung füllt die Bühne wie ein einfaches Bild */
 
-/* Franchise-Bühne: Flaggen-Video, Flagge links, Text rechts im freien Himmel (wie das bisherige Element) */
+/* Franchise-Bühne: Flagge links, Text rechts im Himmel. 18.12.: dezenter Scrim nur hinter der Schrift, der Himmel bleibt hell. */
 .stage.fr-hero { min-height: 88svh; justify-content: center; }
 .stage.fr-hero .media video { object-position: 0% 50%; }
-.stage.fr-hero .media::after { background: linear-gradient(180deg, var(--shade-35) 0%, var(--shade-0) 24%, var(--shade-0) 70%, var(--shade-25) 100%); }
-.fr-hero-txt { max-width: none; padding-left: max(var(--gut), 52vw); padding-right: var(--gut); padding-bottom: 0; }
-.fr-hero-txt h1 { font-weight: 300; font-size: var(--t-1); line-height: .95; letter-spacing: -.025em; margin-bottom: 18px; text-shadow: 0 2px 24px var(--shade-25); }
-.fr-hero-txt .lead { max-width: 32ch; margin: 0 0 18px; text-shadow: 0 1px 14px var(--shade-30); }
+.stage.fr-hero .media::after { background:
+  linear-gradient(90deg, var(--shade-0) 0%, var(--shade-0) 40%, rgba(6, 5, 4, .14) 56%, rgba(6, 5, 4, .38) 78%, rgba(6, 5, 4, .46) 100%),
+  linear-gradient(180deg, var(--shade-30) 0%, var(--shade-0) 20%, var(--shade-0) 78%, var(--shade-25) 100%); }
+.fr-hero-txt { position: relative; z-index: 1; max-width: none; padding-left: max(var(--gut), 52vw); padding-right: var(--gut); padding-bottom: 0; }
+.fr-hero-txt h1 { font-weight: 300; font-size: var(--t-1); line-height: .95; letter-spacing: -.025em; margin-bottom: 18px; text-shadow: 0 1px 2px var(--shade-55), 0 12px 28px var(--shade-35); }
+.fr-hero-txt .lead { max-width: 34ch; margin: 0 0 18px; text-shadow: 0 1px 2px var(--shade-55), 0 8px 22px var(--shade-35); }
 .stage.fr-hero .stage-meta { left: var(--gut); right: auto; bottom: 18px; }
 @media (max-width: 760px) {
   .stage.fr-hero { display: block; min-height: 0; }
   .stage.fr-hero .media { position: relative; inset: auto; height: min(76svh, 640px); -webkit-mask-image: linear-gradient(180deg, var(--black) 72%, transparent 100%); mask-image: linear-gradient(180deg, var(--black) 72%, transparent 100%); }
   .stage.fr-hero .media video { object-position: 50% 0%; }
+  .stage.fr-hero .media::after { background: linear-gradient(180deg, rgba(6, 5, 4, .28) 0%, var(--shade-0) 18%, var(--shade-0) 42%, rgba(6, 5, 4, .72) 100%); }
   .fr-hero-txt { position: relative; margin-top: -120px; padding: 0 var(--gut) 8px; }
   .stage.fr-hero .stage-meta { position: absolute; left: var(--gut); right: auto; top: 14px; bottom: auto; margin: 0; z-index: 2; }
   .stage.fr-hero .stage-meta { top: calc(var(--bar) + 4px); }
@@ -899,15 +902,17 @@ a.ort-bild:hover img { transform: scale(1.025); }
 }
 
 /* ---- 17.12.: Über uns, Community-Kacheln, Abschluss */
-/* Gruppenfotos quer, Porträts hoch: Spalten im selben Verhältnis, damit die Reihe eine Höhe hat und niemand am Rand fehlt. */
-.tiles.community { grid-template-columns: 5fr 3fr; }
+/* 18.12.: vier gleich breite Kacheln, alle 4/3. Hochformat hätte bei Tiramisu und Cherries n Berries Köpfe am Rand abgeschnitten. */
+.tiles.community { grid-template-columns: minmax(0, 1fr); }
 .tiles.community > li { min-width: 0; }
-.tiles.community .t-img { aspect-ratio: 4 / 5; }
-.tiles.community .t-img.quer { aspect-ratio: 4 / 3; }
-@media (min-width: 900px) { .tiles.community { grid-template-columns: 5fr 3fr 5fr 3fr; } }
+.tiles.community .t-img { aspect-ratio: 4 / 3; }
+@media (min-width: 760px) { .tiles.community { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .tiles.community { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .tiles-sec > p .go, .tiles-sec > p { margin-top: clamp(20px, 2.5vw, 32px); }
 .geschichte .s-img, .italien .s-img { aspect-ratio: 3 / 2; }
-.split2.italien { padding-bottom: var(--sec); }   /* Weißraum vor dem Vollbildfoto darunter */
+.story-cta { padding-top: var(--sec); }
+.story-cta h2 { font-size: var(--t-2); line-height: 1.02; letter-spacing: -.02em; margin-bottom: clamp(16px, 2.4vw, 28px); }
+.story-cta p { max-width: 36ch; margin-bottom: 8px; }
 .weiter { padding-top: var(--sec); }
 .weiter h2 { font-size: var(--t-2); line-height: 1.02; letter-spacing: -.02em; margin-bottom: clamp(20px, 3vw, 36px); }
 .weiter-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
@@ -943,4 +948,4 @@ a.ort-bild:hover img { transform: scale(1.025); }
 @media (min-width: 900px) {
   .split2.geschichte { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px clamp(32px, 4vw, 64px); }
 }
-.geschichte .s-img img { object-position: 50% 40%; }
+.geschichte .s-img img { object-position: 50% 50%; }
