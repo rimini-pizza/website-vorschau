@@ -943,7 +943,7 @@ a.ort-bild:hover img { transform: scale(1.025); }
 .weiter-liste a { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 12px; padding: clamp(16px, 2vw, 24px) 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
 @media (min-width: 760px) { .weiter-liste a { grid-template-columns: 56px minmax(0, 1fr) auto; align-items: baseline; } }
 .weiter-liste .w-no { font-size: 13px; font-weight: 600; color: var(--fg-2); }
-.weiter-liste .w-t { font-size: clamp(22px, 2.4vw, 34px); font-weight: 300; letter-spacing: -.02em; }
+.weiter-liste .w-t { font-size: clamp(22px, 2.4vw, 34px); font-weight: 300; letter-spacing: -.02em; line-height: 1.08; }   /* 18.12.: Name zweizeilig (Rimini, darunter Stadt und Ort), Zeilen eng wie bei den Karten */
 .weiter-liste .w-o { color: var(--fg-2); font-size: 16px; }
 @media (max-width: 759px) { .weiter-liste .w-o { grid-column: 2; } }
 .weiter-liste a:hover .w-t { color: var(--red); }
@@ -973,3 +973,23 @@ a.ort-bild:hover img { transform: scale(1.025); }
   .split2.geschichte { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px clamp(32px, 4vw, 64px); }
 }
 .geschichte .s-img img { object-position: 50% 50%; }
+
+/* ======== 18.12. abends: Über uns neu gegliedert (Erfan: „unstrukturiert und leer“, Pizza nicht abschneiden) */
+.satz { display: inline-block; }   /* mehrteilige Überschriften brechen nur zwischen den Sätzen um */
+.split2.handwerk { align-items: center; }
+.handwerk .hw-bild { aspect-ratio: 1122 / 1402; width: min(100%, 520px); justify-self: end; background: var(--bg-2); }
+.handwerk .hw-bild img { object-fit: contain; }   /* Foto in seinem eigenen Format: Pizza und Teller immer ganz */
+@media (max-width: 899px) { .handwerk .hw-bild { justify-self: start; width: min(100%, 440px); } }
+.fakten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(14px, 2vw, 28px); max-width: 560px; margin: clamp(28px, 3.6vw, 44px) 0 0; }
+.fakten div { min-width: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+.fakten dt { font-size: clamp(20px, 2vw, 28px); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; }
+.fakten dd { margin: 6px 0 0; font-size: 15px; line-height: 1.35; color: var(--fg-2); }
+.hw-link { margin: clamp(16px, 2.2vw, 26px) 0 0; }
+.mitmachen { padding-top: var(--sec); }
+.mm-kopf h2 { font-size: var(--t-2); line-height: 1.02; letter-spacing: -.02em; margin-bottom: clamp(16px, 2.4vw, 28px); }
+.mm-kopf .lead { max-width: 40ch; margin: 0 0 clamp(28px, 3.6vw, 48px); color: var(--fg-2); }
+.mm-grid { display: grid; gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px); }
+@media (min-width: 760px) { .mm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .mm-grid { row-gap: 0; } }   /* Karten im Raster der Standortkarten: Titel, Text und Link je auf einer Linie */
+.mm-karte h3 { font-size: var(--t-3); font-weight: 300; line-height: 1; letter-spacing: -.02em; margin: 0 0 12px; }
+.mm-karte .ort-adr { max-width: 52ch; }
