@@ -170,7 +170,8 @@ function riminiTage(tag) {
     /* Knopf „Ton an“ / „Ton aus“; die Wahl gilt, ein späteres Tippen schaltet den Ton dann nicht wieder an */
     var ton = intro.querySelector('.pr-ton');
     if (ton) {
-      var tonSync = function () { ton.textContent = v.muted ? 'Ton an' : 'Ton aus'; ton.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); };
+      var enTon = document.documentElement.lang === 'en';
+      var tonSync = function () { ton.textContent = v.muted ? (enTon ? 'Sound on' : 'Ton an') : (enTon ? 'Sound off' : 'Ton aus'); ton.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); };
       ton.addEventListener('click', function () { tonGewaehlt = true; v.muted = !v.muted; if (!v.muted && v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } tonSync(); });
       v.addEventListener('volumechange', tonSync); tonSync();
       /* Hat die Datei sicher keine Tonspur (die Wix-Kopie vom 24.11. hat keine), verschwindet der Knopf nach 1,5 s Wiedergabe */

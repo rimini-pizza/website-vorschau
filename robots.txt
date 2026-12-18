@@ -1,2 +1,27 @@
+# Rimini. Search and answer engines may crawl this site.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://www.pizza-rimini.com/sitemap.xml

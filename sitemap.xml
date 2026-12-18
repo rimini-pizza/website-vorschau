@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+ <url>
+  <loc>https://www.pizza-rimini.com/</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/en/</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/standorte</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/standorte"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/locations"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/standorte"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/en/locations</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/standorte"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/locations"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/standorte"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/standorte/hafen-offenbach</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/standorte/hafen-offenbach"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/locations/hafen-offenbach"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/standorte/hafen-offenbach"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/en/locations/hafen-offenbach</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/standorte/hafen-offenbach"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/locations/hafen-offenbach"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/standorte/hafen-offenbach"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/standorte/kaiserdom-frankfurt</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/standorte/kaiserdom-frankfurt"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/locations/kaiserdom-frankfurt"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/standorte/kaiserdom-frankfurt"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/en/locations/kaiserdom-frankfurt</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/standorte/kaiserdom-frankfurt"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/locations/kaiserdom-frankfurt"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/standorte/kaiserdom-frankfurt"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/speisekarte</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/speisekarte"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/menu"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/speisekarte"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/en/menu</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/speisekarte"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/menu"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/speisekarte"/>
+ </url>
+</urlset>
