@@ -22,6 +22,9 @@ html.pr-html, .pr { height: 100%; overflow: hidden; }
 .pr-t { position: relative; margin: 0; height: 100vh; height: 100dvh; overflow: hidden; background: var(--g, var(--bg-2)); }
 @media (max-aspect-ratio: 1/1) { .pr-t { width: 100%; height: var(--tile-h, auto); aspect-ratio: 4 / 5; } }   /* --tile-h setzt start.js: ungerade Zahl ganzer Reihen je Bildschirm. Breite fest 100 %, sonst rechnet aspect-ratio die Breite aus der Höhe und die Kachel füllt die Spalte nicht */
 .pr-t img { width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 50%); }
+.pr-t picture { display: block; width: 100%; height: 100%; }
+/* Weihnachten 2026: Vega-Kacheln. Nach Neujahr mit dem HTML-Block entfernen. Gesichter über dem Logo, Kartons im Bild. */
+.pr-vega img { object-position: var(--op, 50% 36%); }
 /* Ein Foto über beide Spalten: jede Spalte zeigt ihre Hälfte desselben Bildes */
 .pr-halb img { position: absolute; top: 0; left: 0; width: 200%; max-width: none; }
 .pr-r .pr-halb img { left: -100%; }
