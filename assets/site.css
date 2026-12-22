@@ -994,3 +994,7 @@ a.ort-bild:hover img { transform: scale(1.025); }
 @media (min-width: 900px) { .mm-grid { row-gap: 0; } }   /* Karten im Raster der Standortkarten: Titel, Text und Link je auf einer Linie */
 .mm-karte h3 { font-size: var(--t-3); font-weight: 300; line-height: 1; letter-spacing: -.02em; margin: 0 0 12px; }
 .mm-karte .ort-adr { max-width: 52ch; }
+
+/* 22.12.: Hinweis auf KI-bearbeitete Fotos (Jobs, Teamfoto mit künstlichen Gesichtern) */
+.ki-hinweis { position: absolute; right: var(--gut); bottom: 14px; margin: 0; font-size: 13px; line-height: 1.4; color: var(--light-82); }
+@media (max-width: 760px) { .ki-hinweis { position: static; margin: 12px 0 14px; } }
