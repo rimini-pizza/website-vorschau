@@ -51,7 +51,9 @@ for (const page of PAGES) {
   const html = read(page.file);
   const label = page.file;
   check(/<html lang="([^"]+)"/.exec(html)?.[1] === page.lang, label + ' html lang');
-  check(html.includes('name="robots" content="index, follow"'), label + ' indexable');
+  // Preview pages carry the red label (id vorschau-hinweis) and must stay out of Google. The real website has no label and must be indexable.
+  const preview = html.includes('id="vorschau-hinweis"');
+  check(html.includes(`name="robots" content="${preview ? 'noindex, nofollow' : 'index, follow'}"`), label + (preview ? ' preview must be noindex' : ' indexable'));
   check(html.includes(`rel="canonical" href="${page.canon}"`), label + ' canonical');
   check(html.includes(`hreflang="de" href="${page.de || page.canon}"`), label + ' hreflang de');
   check(html.includes(`hreflang="en" href="${page.en || page.canon}"`), label + ' hreflang en');

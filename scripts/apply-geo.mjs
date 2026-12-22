@@ -201,7 +201,8 @@ function injectGraph(html) {
 
 function patchDe(rel, page) {
   let html = read(rel);
-  html = html.replaceAll('noindex, nofollow', 'index, follow');
+  // Preview pages carry the red label (id vorschau-hinweis) and stay noindex. Only pages without it (the real website) are opened for search.
+  if (!html.includes('id="vorschau-hinweis"')) html = html.replaceAll('noindex, nofollow', 'index, follow');
   html = html.replaceAll('?v=202612181649', `?v=${V}`);
   html = html.replaceAll('?v=202612180948', `?v=${V}`);
   html = html.replaceAll('?v=202612181210', `?v=${V}`);
@@ -253,6 +254,15 @@ function patchDe(rel, page) {
 }
 
 const PHRASES = [
+  // 22.12.: Sätze, die PR #7 auf den deutschen Seiten geändert hat, dazu „iPhone und Android“
+  ["Vega im Weihnachts-Hockeytrikot mit zwei VEGA-Pizzakartons, links Erfan, rechts ein Freund, davor der Stapel DOLCE VITA IN 069", "Vega in a Christmas hockey jersey holding two VEGA pizza boxes, Erfan on the left, a friend on the right, DOLCE VITA IN 069 boxes in front"],
+  ["Vega im Weihnachts-Hockeytrikot mit einem VEGA-×-Rimini-Pizzakarton in der Batschkapp", "Vega in a Christmas hockey jersey holding a VEGA × Rimini pizza box at Batschkapp"],
+  ["Frag unser Team vor Ort. Wir finden was für die Kleinen.", "Ask the team. We will sort something for the small ones."],
+  ["Klar, dein Hund darf mit. Eine Wasserschale bringen wir dir gerne.", "Sure, bring your dog. We will happily bring a bowl of water."],
+  ["Unser Teig wird frisch vorbereitet und ruht 48 bis 72 Stunden. An richtig vollen Tagen kann’s sein, dass wir ausverkauft sind. Dann sagen wir dir rechtzeitig auf Instagram Bescheid.", "The dough is made fresh and rests 48 to 72 hours. On a busy day we can sell out. If we do, we say so on Instagram."],
+  ["Unsere Basis + in Olivenöl eingelegte Sardellen aus Kampanien, Kapern, Taggiasca-Oliven, Oregano", "Our base + Campanian anchovies in olive oil, capers, Taggiasca olives, oregano"],
+  ["Gewürztraminer-Trauben mit frischer Säure und moderatem Zucker. Naturbelassen und vegan", "Gewürztraminer grapes, fresh acidity, moderate sugar. Nothing added. Vegan"],
+  ["</a> und <a ", "</a> and <a "],
   ['Neapolitanische Pizza in Offenbach am Hafen und in Frankfurt am Dom. Walk-ins only. Lieferung nur über Uber Eats.', 'Neapolitan pizza at the harbour in Offenbach and by the cathedral in Frankfurt. Walk-ins only. Delivery via Uber Eats only.'],
   ['Adressen, Öffnungszeiten und Route zu Rimini: Hafenallee 39 in Offenbach, Domstraße 2 in Frankfurt und saisonal im Freigut am Eisernen Steg.', 'Addresses, hours and directions: Hafenallee 39 in Offenbach, Domstraße 2 in Frankfurt, and the seasonal boat at the Eiserner Steg.'],
   ['Neapolitanische Pizza in der Domstraße 2, gegenüber vom Frankfurter Dom. Mo bis Fr 12 bis 21 Uhr, Sa und So 13 bis 21 Uhr. Ohne Reservierung.', 'Neapolitan pizza at Domstraße 2, opposite the Kaiserdom. Mon to Fri 12 to 21, Sat and Sun 13 to 21. Walk-ins only.'],

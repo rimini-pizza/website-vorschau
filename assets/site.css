@@ -138,6 +138,7 @@ address { font-style: normal; }
 .lang a[aria-current="page"] { text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1px; }
 .lang a:hover { text-decoration: underline; text-underline-offset: .28em; }
 .lang a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.lang a { padding: 0 6px; margin: 0 -6px; }   /* 22.12.: Tippfläche breiter als die zwei Buchstaben, Optik gleich */
 .lang [aria-hidden="true"] { opacity: .55; }
 .top.hell .lang, .top.scrolled .lang { color: var(--fg); text-shadow: none; }
 @media (max-width: 760px) {
