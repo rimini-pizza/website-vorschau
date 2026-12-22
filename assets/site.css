@@ -954,6 +954,7 @@ a.ort-bild:hover img { transform: scale(1.025); }
 .drop-dunkel .drop-u { color: var(--fg-2); }
 .ev-anfrage { background: var(--bg-2); color: var(--fg); border-top: 1px solid var(--line); }
 .ev-anfrage .muted-on { color: var(--fg-2); }
+.ev-anfrage .lead { max-width: 48ch; margin: 0 0 28px; }   /* 22.12.: einladender Text zwischen Überschrift und E-Mail */
 .ev-anfrage .tk-btn.hell { background: var(--fg); color: var(--bg); }
 
 /* ---- 17.12.: Shop-Teaser */
