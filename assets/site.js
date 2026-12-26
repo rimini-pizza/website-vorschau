@@ -284,6 +284,23 @@ document.documentElement.classList.add('js');
     window.addEventListener('scroll', function () { requestAnimationFrame(deck); }, { passive: true });
   }
   /* ---------- 3f. Speisekarte: aktive Kategorie in der Sprungleiste */
+  document.querySelectorAll('.jump a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+      if (!el) return;
+      ev.preventDefault();
+      var styles = getComputedStyle(document.documentElement);
+      var jumpBar = document.querySelector('.jump');
+      var headBar = document.querySelector('.top');
+      var jumpH = jumpBar ? jumpBar.getBoundingClientRect().height : (parseFloat(styles.getPropertyValue('--jump')) || 53);
+      var barH = headBar ? headBar.getBoundingClientRect().height : (parseFloat(styles.getPropertyValue('--bar')) || 72);
+      var mobileNav = window.matchMedia('(max-width: 760px)').matches;
+      var offset = (mobileNav || document.body.classList.contains('hdr-show') ? barH : 0) + jumpH + 16;
+      var y = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+    });
+  });
   var jump = document.querySelectorAll('.jump a');
   if (jump.length && 'IntersectionObserver' in window) {
     var map = {}; jump.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
