@@ -193,6 +193,53 @@ check(!/Dolce Vita|Signature-Pizza|Genuss pur/.test(llms), 'llms.txt filler');
 const sitemap = read('sitemap.xml');
 for (const url of PAGES.map((p) => p.canon)) check(sitemap.includes('<loc>' + url + '</loc>'), 'sitemap ' + url);
 check(sitemap.includes('hreflang="x-default"'), 'sitemap hreflang');
+check(!/franchise/i.test(sitemap), 'sitemap has no franchise');
+
+const franchise = read('franchise.html');
+check(franchise.includes('name="robots" content="noindex, nofollow"'), 'franchise.html noindex');
+check(existsSync(join(root, 'franchise.html')), 'franchise.html stays in the repo');
+if (existsSync(join(root, 'en/franchise.html'))) {
+  check(read('en/franchise.html').includes('name="robots" content="noindex, nofollow"'), 'en/franchise.html noindex');
+}
+
+for (const file of ['index.html', 'en/index.html', 'speisekarte.html', 'en/menu.html', 'standorte.html', 'en/locations.html', 'events.html', 'ueber-uns.html', 'shop.html', 'jobs.html', 'franchise.html']) {
+  const html = read(file);
+  check(!/href="[^"]*franchise\.html"/.test(html), file + ' has no franchise links');
+}
+
+for (const file of ['index.html', 'en/index.html']) {
+  const html = read(file);
+  check(html.includes('15 %') || html.includes('15%'), file + ' app discount popup');
+  check(!html.includes('data-bis='), file + ' no expired popup gating');
+  check(!/Weihnachtsfeier|Christmas party/.test(html), file + ' no Christmas popup');
+  check(html.includes('https://apps.apple.com/de/app/pizza-rimini/id6761983056'), file + ' iPhone app link');
+  check(html.includes('https://play.google.com/store/apps/details?id=com.sambatechnologies.pizzarimini'), file + ' Android app link');
+}
+
+const bannedMenu = ['Caprese Cup', 'Parmesan Cheese', 'Garlic &amp; Cheese Bread', 'Sicilian Meatballs', 'Bresaola &amp; Chips', 'Classy Dog', 'Rimini Doughball', 'Donuts', 'Cookies', 'Grauburgunder Edition'];
+for (const file of ['speisekarte.html', 'en/menu.html']) {
+  const html = read(file);
+  for (const bit of bannedMenu) check(!html.includes(bit), file + ' removed ' + bit);
+  check(!html.includes('>Rucola<') && !html.includes('"name":"Rucola"') && !html.includes('>Bresaola<') && !html.includes('"name":"Bresaola"') && !html.includes('>Pesto<') && !html.includes('"name":"Pesto"'), file + ' no future pizza or salad names');
+  for (const bit of ['Capricciosa', 'Funky Funghi', 'Chips', 'Olives', 'Lemon Crunch', 'Iced Espresso', 'Mezzo Mix', '19,5', '16,5', '3,8', '9,5']) {
+    check(html.includes(bit), file + ' live item ' + bit);
+  }
+  const menu = ld(html).find((n) => n['@type'] === 'Menu');
+  check(!!menu, file + ' Menu JSON-LD');
+  const items = (menu?.hasMenuSection || []).flatMap((s) => s.hasMenuItem || []);
+  const names = items.map((i) => i.name);
+  check(!names.includes('Caprese Cup'), file + ' JSON-LD no Caprese Cup');
+  const cap = items.find((i) => i.name === 'Capricciosa');
+  const fun = items.find((i) => i.name === 'Funky Funghi');
+  const mez = items.find((i) => /Mezzo Mix/.test(i.name));
+  check(cap?.offers?.price === '19.50', file + ' JSON-LD Capricciosa 19.50');
+  check(fun?.offers?.price === '16.50', file + ' JSON-LD Funky Funghi 16.50');
+  check(mez?.offers?.price === '3.80', file + ' JSON-LD Mezzo Mix 3.80');
+  const visible = html.replace(/<script[\s\S]*?<\/script>/gi, ' ');
+  for (const item of items) {
+    check(visible.includes(item.name.replace(/&/g, '&amp;')) || visible.includes(item.name), file + ' visible ' + item.name);
+  }
+}
 
 const dist = join(root, 'dist');
 if (existsSync(dist)) {
