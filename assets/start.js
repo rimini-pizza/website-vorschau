@@ -1,20 +1,14 @@
-/* Event-Fenster der Startseite (seit 24.11.2026, Erfan: „Für die neue Seite“). Eine Quelle für beide Fassungen:
-   build.py setzt diese Datei vor vorschau/assets/start.js und in das Wix-Element rimini-start.
-   Einmal je Tab-Sitzung (sessionStorage; Wix löscht Cookies ohne Einwilligung), erst nach dem Auftakt und dem ersten Scrollen, nie darüber und nie über dem offenen Menü.
-   Zwei Phasen: bis data-bis die Weihnachtsfassung mit Schnee, danach die Fassung fürs ganze Jahr (geschlossene Gesellschaften).
-   Der Santa Run (bis 12.12.2026) ist seit 16.12.2026 ausgebaut.
-   Mit ?fenster in der Adresse erscheint es immer; ?fenster=weihnachten oder ?fenster=jahr wählt die Fassung.
-   Schließen: X, Esc, Klick daneben. Fokus bleibt im Fenster und springt danach zurück. Messpunkte event_fenster_auf, _zu, _klick. */
+/* App-Rabatt-Fenster der Startseite (01.01.2027, Erfan).
+   Einmal je Tab-Sitzung (sessionStorage), erst nach dem Auftakt und dem ersten Scrollen, nie über dem offenen Menü.
+   Mit ?fenster in der Adresse erscheint es immer.
+   Schließen: X, Esc, Klick daneben. Fokus bleibt im Fenster und springt danach zurück. */
 function riminiFenster(scope, opt) {
   var wrap = scope.querySelector('.ev-wrap');
   if (!wrap) return { starten: function () {} };
-  var dlg = wrap.querySelector('.ev'), q = location.search, m = q.match(/fenster=(jahr|weihnachten)/), jetzt = Date.now();
-  var saison = m ? m[1] : (jetzt < Date.parse(wrap.getAttribute('data-bis')) ? 'weihnachten' : 'jahr');
+  var dlg = wrap.querySelector('.ev'), q = location.search;
   var zwang = q.indexOf('fenster') > -1, offen = false, vorher = null, timer = 0;
-  dlg.setAttribute('data-s', saison);
   var gesicht = dlg.querySelector('.ev-f-ev') || dlg;
   var kopf = gesicht.querySelector('.ev-h[id]'); if (kopf) dlg.setAttribute('aria-labelledby', kopf.id);
-  gesicht.querySelectorAll('[data-tage]').forEach(function (el) { el.textContent = riminiTage(el.getAttribute('data-tage')); });
   var gezeigt = function () { try { return sessionStorage.getItem(opt.key) === '1'; } catch (x) { return false; } };
   var track = function (ev, d) { if (opt.track) opt.track(ev, d); };
   var hinten = function (an) { (opt.hintergrund || []).forEach(function (el) { if (el) el.inert = an; }); };
@@ -29,13 +23,13 @@ function riminiFenster(scope, opt) {
     wrap.hidden = false; void wrap.offsetWidth; wrap.classList.add('ev-on');
     hinten(true);
     try { dlg.focus({ preventScroll: true }); } catch (x) { dlg.focus(); }
-    track('event_fenster_auf', { saison: saison });
+    track('event_fenster_auf', { angebot: 'app-rabatt' });
   }
   function zu(wie) {
     if (!offen) return;
     offen = false; clearTimeout(timer);
     wrap.classList.remove('ev-on'); hinten(false);
-    track('event_fenster_zu', { wie: wie, saison: saison });
+    track('event_fenster_zu', { wie: wie, angebot: 'app-rabatt' });
     setTimeout(function () { if (!offen) wrap.hidden = true; }, 450);
     if (vorher && vorher.focus) try { vorher.focus({ preventScroll: true }); } catch (x) {}
   }
@@ -43,10 +37,10 @@ function riminiFenster(scope, opt) {
     var t = ev.target, x = t.closest && t.closest('[data-ev-zu]'), a = t.closest && t.closest('a[href]');
     if (x) { zu(x.classList.contains('ev-x') ? 'x' : 'daneben'); return; }
     if (a) {
-      var h = a.getAttribute('href'), mail = /^mailto:/i.test(h), tickets = /eventbrite\./i.test(h);
-      track('event_fenster_klick', { ziel: mail ? 'email' : tickets ? 'tickets' : 'events', saison: saison });
-      // E-Mail und Tickets öffnen außerhalb der Seite: Fenster danach zu, damit beim Zurückkommen die Startseite frei ist
-      if (mail || tickets) setTimeout(function () { zu(mail ? 'email' : 'tickets'); }, 150);
+      var h = a.getAttribute('href');
+      var store = /apps\.apple\.com|play\.google\.com/i.test(h);
+      track('event_fenster_klick', { ziel: store ? 'app' : 'link', angebot: 'app-rabatt' });
+      if (store) setTimeout(function () { zu('app'); }, 150);
     }
   });
   wrap.addEventListener('keydown', function (ev) {
@@ -58,8 +52,6 @@ function riminiFenster(scope, opt) {
     else if (!ev.shiftKey && akt === letzt) { ev.preventDefault(); erst.focus(); }
   });
   return {
-    // Nach dem Auftakt wartet das Fenster auf das erste Scrollen (17.12.2026, Erfan: „erst nach dem Intro bzw. erstem Scrollen zeigen“),
-    // dann noch ms. Mit ?fenster kommt es ohne Scrollen. Das Foto lädt schon während der Wartezeit.
     starten: function (ms) {
       if (!zwang && gezeigt()) return;
       var im = gesicht.querySelector('img'); if (im) im.loading = 'eager';
@@ -76,12 +68,6 @@ function riminiFenster(scope, opt) {
     },
     zu: zu
   };
-}
-// „noch 17 Tage“, „morgen“, „heute“ bis zu einem Tag (JJJJ-MM-TT), nach Kalendertagen der Besucher; danach leer
-function riminiTage(tag) {
-  var t = (tag || '').split('-'), n = new Date();
-  var d = Math.round((Date.UTC(+t[0], t[1] - 1, +t[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
-  return d > 1 ? 'noch ' + d + ' Tage' : d === 1 ? 'morgen' : d === 0 ? 'heute' : '';
 }
 
 /* Startseite (seit 24.11.2026, von Erfan freigegeben) · genau wie pedrazziniyacht.com
@@ -146,7 +132,7 @@ function riminiTage(tag) {
   /* ---------- 4. Event-Fenster: startet nach dem Auftakt (siehe 2) */
   var menuEl = document.getElementById('menu');
   var fenster = typeof riminiFenster === 'function' ? riminiFenster(document, {
-    key: 'pr-fenster',
+    key: 'pr-fenster-app',
     track: function (ev, d) { if (window.riminiTrack) window.riminiTrack(ev, d); },
     menuOffen: function () { return !!(menuEl && menuEl.classList.contains('open')); },
     hintergrund: [document.getElementById('inhalt'), document.querySelector('.pr-top'), menuEl, document.querySelector('.pr-logo')]
