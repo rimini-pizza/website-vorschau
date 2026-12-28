@@ -103,7 +103,7 @@ button { font: inherit; color: inherit; }
 .skip:focus { top: 12px; outline-color: var(--red); }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -.028em; overflow-wrap: normal; hyphens: manual; min-width: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -.028em; overflow-wrap: break-word; hyphens: manual; min-width: 0; max-width: 100%; }
 h1 { font-weight: 700; letter-spacing: -.032em; }
 .serif { font-family: var(--display); font-weight: 700; letter-spacing: -.028em; line-height: 1.04; }
 .kicker { font-size: 16px; color: var(--fg-2); margin: 0 0 12px; }
@@ -578,7 +578,7 @@ body.hdr-show .jump { transform: translateY(var(--bar)); }
 .fr-ciao { font-size: var(--t-4); margin-top: 22px; }
 @media (min-width: 900px) { .fr-portrait { max-width: 520px; } }
 .fr-werte { margin-top: var(--sec); padding: var(--sec) 0; background: var(--red); color: var(--paper); }
-.fr-werte h2 { font-size: var(--t-1); line-height: .96; letter-spacing: -.032em; margin-bottom: clamp(20px, 3vw, 36px); }
+.fr-werte h2 { font-size: var(--t-1); line-height: .96; letter-spacing: -.032em; margin-bottom: clamp(20px, 3vw, 36px); max-width: 100%; }
 .fr-intro p { max-width: 52ch; color: var(--light-86); }
 .numbered.on-red li { border-top-color: var(--light-35); }
 .numbered.on-red p, .numbered.on-red .no { color: var(--light-86); }
@@ -1014,7 +1014,10 @@ a.ort-bild:hover img { transform: scale(1.025); }
 
 /* 26.12.2026: Header kräftiger, Speisekarte am Handy ohne Überlappung von Tabs, Namen und Preisen */
 @media (max-width: 760px) {
-  .stage h1, .page-head h1, .orte-head h1, .ev-kopf h1, .fr-hero-txt h1 { font-size: clamp(36px, 10.4vw, 48px); }
+  .stage h1, .page-head h1, .orte-head h1, .ev-kopf h1, .fr-hero-txt h1 { font-size: clamp(32px, 8.8vw, 44px); }
+  .page-head h1 { font-size: clamp(28px, 8vw, 36px); letter-spacing: -.024em; }
+  .fr-werte h2 { font-size: clamp(30px, 8.1vw, 38px); letter-spacing: -.024em; }
+  h1, h2, h3 { overflow-wrap: anywhere; }
   .stage.menu-stage h1 { font-size: clamp(32px, 8.8vw, 40px); letter-spacing: -.03em; }
   .cat, .cat.ruhig { padding-top: 28px; }
   .jump { top: var(--bar); background: var(--bg); }

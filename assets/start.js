@@ -115,22 +115,31 @@ function riminiTage(tag) {
     [0, 1].forEach(function (i) {
       var c = set.cloneNode(true);
       c.setAttribute('aria-hidden', 'true'); c.inert = true;
-      c.querySelectorAll('img').forEach(function (im) { im.loading = 'lazy'; im.removeAttribute('fetchpriority'); });
+      c.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; im.removeAttribute('fetchpriority'); });
       if (i === 0) col.insertBefore(c, set); else col.appendChild(c);
     });
     var arrow = document.querySelector(ci === 0 ? '.pr-arrow-l' : '.pr-arrow-r');
     var tileH = set.firstElementChild.offsetHeight, ready = false;
-    col.scrollTop = set.offsetTop;
-    requestAnimationFrame(function () { ready = true; });
+    function park() {
+      var top = set.offsetTop;
+      if (top) col.scrollTop = top;
+    }
+    park();
+    requestAnimationFrame(function () { park(); ready = true; });
+    col.querySelectorAll('img').forEach(function (im) {
+      im.loading = 'eager';
+      if (!im.complete) im.addEventListener('load', function () { if (!ready) park(); }, { once: true });
+    });
     col.addEventListener('scroll', function () {
       var h = set.offsetHeight, st = col.scrollTop, top = set.offsetTop;
+      if (!h) return;
       if (st < top - h / 2) col.scrollTop = st + h;
       else if (st > top + h / 2) col.scrollTop = st - h;
       if (ready && arrow && Math.abs(st - top) > 8) arrow.classList.add('hide');
     }, { passive: true });
     window.addEventListener('resize', function () {
       var nh = set.firstElementChild.offsetHeight;
-      if (nh && nh !== tileH) { col.scrollTop = col.scrollTop / tileH * nh; tileH = nh; }
+      if (nh && tileH && nh !== tileH) { col.scrollTop = col.scrollTop / tileH * nh; tileH = nh; }
     });
   });
 

@@ -16,7 +16,7 @@ html.pr-html, .pr { height: 100%; overflow: hidden; }
 
 /* ---------- Spalten */
 .pr-cols { position: fixed; inset: 0; display: flex; }
-.pr-col { position: relative; width: 50%; height: 100%; overflow-x: hidden; overflow-y: scroll; scrollbar-width: none; overscroll-behavior: contain; }
+.pr-col { position: relative; width: 50%; height: 100%; overflow-x: hidden; overflow-y: scroll; scrollbar-width: none; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; transform: translateZ(0); }
 .pr-col::-webkit-scrollbar { display: none; }
 .pr-col:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
 .pr-t { position: relative; margin: 0; height: 100vh; height: 100dvh; overflow: hidden; background: var(--g, var(--bg-2)); }
