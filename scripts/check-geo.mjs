@@ -217,8 +217,13 @@ for (const file of ['index.html', 'en/index.html', 'speisekarte.html', 'en/menu.
   check(html.includes('favicon'), file + ' favicon');
   try { ld(html); } catch (err) { fail.push(file + ' JSON-LD parse: ' + err.message); }
 }
+check(!read('jobs.html').includes('rimini-team'), 'jobs has no team photo');
 check(!read('jobs.html').includes('rimini-team-ki'), 'jobs uses no AI team photo');
-check(read('jobs.html').includes('bilder/ueber/rimini-team.jpg'), 'jobs uses original team photo');
+check(read('jobs.html').includes('property="og:image" content="https://www.pizza-rimini.com/bilder/og/rimini-hafen-offenbach.jpg"'), 'jobs og:image is the default site image');
+check(!existsSync(join(root, 'bilder/ueber/rimini-team.jpg')), 'unused team photo jpg is gone');
+check(!existsSync(join(root, 'bilder/ueber/rimini-team.webp')), 'unused team photo webp is gone');
+check(!existsSync(join(root, 'bilder/ueber/rimini-team-1200.jpg')), 'unused team photo 1200 jpg is gone');
+check(!existsSync(join(root, 'bilder/ueber/rimini-team-1200.webp')), 'unused team photo 1200 webp is gone');
 check(existsSync(join(root, 'assets/apple-touch-icon.png')), 'apple-touch-icon file');
 check(existsSync(join(root, 'assets/favicon.ico')), 'favicon.ico file');
 
