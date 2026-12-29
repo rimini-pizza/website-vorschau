@@ -243,7 +243,7 @@ for (const file of ['speisekarte.html', 'en/menu.html']) {
 
 const dist = join(root, 'dist');
 if (existsSync(dist)) {
-  for (const rel of ['llms.txt', 'robots.txt', 'sitemap.xml', 'index.html', 'en/index.html', 'en/locations/hafen-offenbach.html', 'en/locations/kaiserdom-frankfurt.html', 'en/menu.html', 'standorte/hafen-offenbach.html', 'standorte/kaiserdom-frankfurt.html']) {
+  for (const rel of ['llms.txt', 'robots.txt', 'sitemap.xml', 'index.html', '404.html', 'en/index.html', 'en/locations/hafen-offenbach.html', 'en/locations/kaiserdom-frankfurt.html', 'en/menu.html', 'standorte/hafen-offenbach.html', 'standorte/kaiserdom-frankfurt.html', 'food/index.html', 'about/index.html', 'speisekarte/index.html']) {
     check(existsSync(join(dist, rel)), 'build output missing ' + rel);
   }
 } else fail.push('dist/ missing, run npm run build');
