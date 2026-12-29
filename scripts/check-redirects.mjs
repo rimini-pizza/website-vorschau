@@ -18,6 +18,8 @@ for (const rule of REDIRECTS) {
   if (!existsSync(join(root, rel))) continue;
   const html = read(rel);
   check(html.includes('name="robots" content="noindex, nofollow"'), rel + ' noindex');
+  check(html.includes('apple-touch-icon'), rel + ' apple-touch-icon');
+  check(html.includes('favicon'), rel + ' favicon');
   check(html.includes(`rel="canonical" href="${canonicalFor(rule.to)}"`), rel + ' canonical');
   check(html.includes('location.replace'), rel + ' js redirect');
   check(html.includes('location.search'), rel + ' keeps query');
@@ -29,6 +31,8 @@ for (const rule of REDIRECTS) {
 
 const four = read('404.html');
 check(four.includes('name="robots" content="noindex, nofollow"'), '404 noindex');
+check(four.includes('apple-touch-icon'), '404 apple-touch-icon');
+check(four.includes('favicon'), '404 favicon');
 check(/<h1[^>]*>Seite nicht gefunden\.<\/h1>/.test(four), '404 h1');
 check(four.includes('Zur Startseite') && four.includes('Zur Speisekarte'), '404 links');
 check(four.includes('website-vorschau'), '404 computes preview base');

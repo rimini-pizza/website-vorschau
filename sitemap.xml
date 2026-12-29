@@ -60,4 +60,44 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://www.pizza-rimini.com/en/menu"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/speisekarte"/>
  </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/events</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/events"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/events"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/ueber-uns</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/ueber-uns"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/ueber-uns"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/jobs</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/jobs"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/jobs"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/shop</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/shop"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/shop"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/impressum</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/impressum"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/impressum"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/datenschutz</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/datenschutz"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/datenschutz"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/datenschutz-app</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/datenschutz-app"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/datenschutz-app"/>
+ </url>
+ <url>
+  <loc>https://www.pizza-rimini.com/agb</loc>
+  <xhtml:link rel="alternate" hreflang="de" href="https://www.pizza-rimini.com/agb"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pizza-rimini.com/agb"/>
+ </url>
 </urlset>

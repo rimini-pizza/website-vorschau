@@ -7,7 +7,6 @@
 <meta name="description" content="Diese Seite gibt es bei Rimini nicht. Zurück zur Startseite oder zur Speisekarte.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F2F1EE">
-<link rel="icon" href="https://static.wixstatic.com/media/b8adfd_a084b33ac79c411297b258f75b392947%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/b8adfd_a084b33ac79c411297b258f75b392947%7Emv2.png" type="image/png">
 <style>
   html,body{margin:0;background:#F2F1EE;color:#2E2C29}
   .nf-fallback{font:500 16px/1.45 Poppins,Helvetica Neue,Arial,sans-serif;padding:48px 24px}
@@ -17,11 +16,19 @@
   var path = location.pathname;
   var base = (path === '/website-vorschau' || path.indexOf('/website-vorschau/') === 0) ? '/website-vorschau/' : '/';
   window.RIMINI_BASE = base;
+  document.write('<link rel="icon" href="' + base + 'assets/favicon.ico" sizes="any">');
+  document.write('<link rel="icon" type="image/png" sizes="32x32" href="' + base + 'assets/favicon-32x32.png">');
+  document.write('<link rel="icon" type="image/png" sizes="16x16" href="' + base + 'assets/favicon-16x16.png">');
+  document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + base + 'assets/apple-touch-icon.png">');
   document.write('<link rel="preload" href="' + base + 'assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin>');
   document.write('<link rel="preload" href="' + base + 'assets/fonts/poppins-latin-600.woff2" as="font" type="font/woff2" crossorigin>');
   document.write('<link rel="stylesheet" href="' + base + 'assets/site.css?v=202612281430">');
 })();
 </script>
+<noscript>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+</noscript>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>

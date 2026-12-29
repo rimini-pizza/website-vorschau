@@ -3,8 +3,8 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "typecheck": "node --check scripts/build.mjs && node --check scripts/check-geo.mjs && node --check scripts/apply-geo.mjs && node --check scripts/redirects.mjs && node --check scripts/check-redirects.mjs && node --check scripts/pages-server.mjs && node --check scripts/browser-redirects.mjs",
-    "test": "npm run typecheck && npm run build && node scripts/check-geo.mjs && node scripts/check-redirects.mjs",
+    "typecheck": "node --check scripts/build.mjs && node --check scripts/check-geo.mjs && node --check scripts/apply-geo.mjs && node --check scripts/redirects.mjs && node --check scripts/check-redirects.mjs && node --check scripts/check-noindex.mjs && node --check scripts/pages-server.mjs && node --check scripts/browser-redirects.mjs",
+    "test": "npm run typecheck && npm run build && node scripts/check-geo.mjs && node scripts/check-redirects.mjs && node scripts/check-noindex.mjs",
     "test:browser": "node scripts/browser-redirects.mjs"
   }
 }
