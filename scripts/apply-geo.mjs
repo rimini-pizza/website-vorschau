@@ -1,5 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { REDIRECTS } from './redirects.mjs';
 
 const root = dirname(import.meta.dirname);
 const V = '202612181930';
@@ -11,9 +13,27 @@ const SAME = [
 ];
 const UE_OF = 'https://www.ubereats.com/de/store/rimini-pizza-offenbach/APvsajLXXFyDLuYx8DL8Iw';
 const UE_FF = 'https://www.ubereats.com/de/store/rimini-pizza-frankfurt/pAM5J1aQVnyRn6g8YKzXIg';
-const LOGO = 'https://static.wixstatic.com/media/b8adfd_69a19f8f88c546c78c1d5be07616b148~mv2.png';
-const IMG_H = 'https://static.wixstatic.com/media/b8adfd_ea5ba93d242f4c1b8e1873226be8385e~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_85/rimini-hafen-offenbach.jpg';
-const IMG_F = 'https://static.wixstatic.com/media/4ab0b2_de24d9f9278146debdecadc4eaf82d6f~mv2.jpg';
+const LOGO = 'https://www.pizza-rimini.com/bilder/logo-rimini.png';
+const IMG_H = 'https://www.pizza-rimini.com/bilder/og/rimini-hafen-offenbach.jpg';
+const IMG_F = 'https://www.pizza-rimini.com/bilder/kaiserdom-frankfurt.jpg';
+export const NEVER_INDEX = new Set([
+  'franchise.html',
+  '404.html',
+  ...REDIRECTS.map((rule) => rule.from + '/index.html'),
+]);
+
+export function applyRobots(rel, html) {
+  if (NEVER_INDEX.has(rel)) {
+    html = html.replaceAll('index, follow', 'noindex, nofollow');
+    if (html.includes('name="robots"')) {
+      return html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, nofollow">');
+    }
+    return html.replace('</title>', '</title>\n<meta name="robots" content="noindex, nofollow">');
+  }
+  // Preview pages carry the red label (id vorschau-hinweis) and stay noindex. Only pages without it (the real website) are opened for search.
+  if (!html.includes('id="vorschau-hinweis"')) html = html.replaceAll('noindex, nofollow', 'index, follow');
+  return html;
+}
 const WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 const WE = ['Saturday', 'Sunday'];
 const ORG = 'https://www.pizza-rimini.com/#organisation';
@@ -201,8 +221,7 @@ function injectGraph(html) {
 
 function patchDe(rel, page) {
   let html = read(rel);
-  // Preview pages carry the red label (id vorschau-hinweis) and stay noindex. Only pages without it (the real website) are opened for search.
-  if (!html.includes('id="vorschau-hinweis"')) html = html.replaceAll('noindex, nofollow', 'index, follow');
+  html = applyRobots(rel, html);
   html = html.replaceAll('?v=202612181649', `?v=${V}`);
   html = html.replaceAll('?v=202612180948', `?v=${V}`);
   html = html.replaceAll('?v=202612181210', `?v=${V}`);
@@ -615,6 +634,21 @@ function writeEn(page) {
   else console.log('ok', page.en);
 }
 
-for (const page of pages) patchDe(page.de, page);
-for (const page of pages) writeEn(page);
-console.log('patched');
+function forceNeverIndex() {
+  for (const rel of NEVER_INDEX) {
+    try {
+      write(rel, applyRobots(rel, read(rel)));
+    } catch (err) {
+      if (err && err.code === 'ENOENT') continue;
+      throw err;
+    }
+  }
+}
+
+const isDirect = process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]);
+if (isDirect) {
+  for (const page of pages) patchDe(page.de, page);
+  for (const page of pages) writeEn(page);
+  forceNeverIndex();
+  console.log('patched');
+}

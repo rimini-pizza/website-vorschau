@@ -192,8 +192,35 @@ check(!/Dolce Vita|Signature-Pizza|Genuss pur/.test(llms), 'llms.txt filler');
 
 const sitemap = read('sitemap.xml');
 for (const url of PAGES.map((p) => p.canon)) check(sitemap.includes('<loc>' + url + '</loc>'), 'sitemap ' + url);
+for (const url of [
+  'https://www.pizza-rimini.com/events',
+  'https://www.pizza-rimini.com/ueber-uns',
+  'https://www.pizza-rimini.com/jobs',
+  'https://www.pizza-rimini.com/shop',
+  'https://www.pizza-rimini.com/impressum',
+  'https://www.pizza-rimini.com/datenschutz',
+  'https://www.pizza-rimini.com/datenschutz-app',
+  'https://www.pizza-rimini.com/agb',
+]) check(sitemap.includes('<loc>' + url + '</loc>'), 'sitemap ' + url);
 check(sitemap.includes('hreflang="x-default"'), 'sitemap hreflang');
 check(!/franchise/i.test(sitemap), 'sitemap has no franchise');
+check(!sitemap.includes('pizza-rimini.com/about'), 'sitemap has no /about');
+check(!sitemap.includes('404'), 'sitemap has no 404');
+check(read('ueber-uns.html').includes('rel="canonical" href="https://www.pizza-rimini.com/ueber-uns"'), 'ueber-uns canonical');
+check(read('ueber-uns.html').includes('property="og:url" content="https://www.pizza-rimini.com/ueber-uns"'), 'ueber-uns og:url');
+check(!read('ueber-uns.html').includes('pizza-rimini.com/about'), 'ueber-uns no old /about');
+
+for (const file of ['index.html', 'en/index.html', 'speisekarte.html', 'en/menu.html', 'standorte.html', 'en/locations.html', 'events.html', 'ueber-uns.html', 'shop.html', 'jobs.html', 'franchise.html', '404.html', 'impressum.html', 'datenschutz.html', 'agb.html']) {
+  const html = read(file);
+  check(!html.includes('wixstatic.com'), file + ' no wixstatic');
+  check(html.includes('apple-touch-icon'), file + ' apple-touch-icon');
+  check(html.includes('favicon'), file + ' favicon');
+  try { ld(html); } catch (err) { fail.push(file + ' JSON-LD parse: ' + err.message); }
+}
+check(!read('jobs.html').includes('rimini-team-ki'), 'jobs uses no AI team photo');
+check(read('jobs.html').includes('bilder/ueber/rimini-team.jpg'), 'jobs uses original team photo');
+check(existsSync(join(root, 'assets/apple-touch-icon.png')), 'apple-touch-icon file');
+check(existsSync(join(root, 'assets/favicon.ico')), 'favicon.ico file');
 
 const franchise = read('franchise.html');
 check(franchise.includes('name="robots" content="noindex, nofollow"'), 'franchise.html noindex');
