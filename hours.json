@@ -1,0 +1,123 @@
+{
+  "hinweis": "Öffnungszeiten der Rimini-Website. zeiten = reguläre Zeiten. sonder = Ausnahmen nach Datum (Europe/Berlin), zeiten leer = geschlossen. hinweise = Banner, sichtbar von 'von' bis 'bis' (jeweils einschließlich). Wird vom Google-Abgleich (scripts/google-hours.mjs) aktualisiert, solange ein Schlüssel hinterlegt ist.",
+  "quelle": "manuell",
+  "aktualisiert": "2026-12-31T18:00:00+01:00",
+  "zeitzone": "Europe/Berlin",
+  "standorte": {
+    "offenbach": {
+      "name": "Rimini Offenbach Hafen",
+      "placeId": "",
+      "zeiten": [
+        {
+          "tag": 1,
+          "von": "12:00",
+          "bis": "22:00"
+        },
+        {
+          "tag": 2,
+          "von": "12:00",
+          "bis": "22:00"
+        },
+        {
+          "tag": 3,
+          "von": "12:00",
+          "bis": "22:00"
+        },
+        {
+          "tag": 4,
+          "von": "12:00",
+          "bis": "22:00"
+        },
+        {
+          "tag": 5,
+          "von": "12:00",
+          "bis": "22:00"
+        },
+        {
+          "tag": 6,
+          "von": "13:00",
+          "bis": "22:00"
+        },
+        {
+          "tag": 0,
+          "von": "13:00",
+          "bis": "22:00"
+        }
+      ],
+      "sonder": [
+        {
+          "datum": "2026-12-31",
+          "zeiten": [],
+          "grund": "Silvester"
+        },
+        {
+          "datum": "2027-01-01",
+          "zeiten": [],
+          "grund": "Neujahr"
+        }
+      ]
+    },
+    "frankfurt": {
+      "name": "Rimini Frankfurt Dom",
+      "placeId": "",
+      "zeiten": [
+        {
+          "tag": 1,
+          "von": "12:00",
+          "bis": "21:00"
+        },
+        {
+          "tag": 2,
+          "von": "12:00",
+          "bis": "21:00"
+        },
+        {
+          "tag": 3,
+          "von": "12:00",
+          "bis": "21:00"
+        },
+        {
+          "tag": 4,
+          "von": "12:00",
+          "bis": "21:00"
+        },
+        {
+          "tag": 5,
+          "von": "12:00",
+          "bis": "21:00"
+        },
+        {
+          "tag": 6,
+          "von": "13:00",
+          "bis": "21:00"
+        },
+        {
+          "tag": 0,
+          "von": "13:00",
+          "bis": "21:00"
+        }
+      ],
+      "sonder": [
+        {
+          "datum": "2026-12-31",
+          "zeiten": [],
+          "grund": "Silvester"
+        }
+      ]
+    }
+  },
+  "hinweise": [
+    {
+      "von": "2026-12-31",
+      "bis": "2026-12-31",
+      "de": "Silvester: Heute haben Offenbach und Frankfurt geschlossen.",
+      "en": "New Year's Eve: Offenbach and Frankfurt are closed today."
+    },
+    {
+      "von": "2027-01-01",
+      "bis": "2027-01-01",
+      "de": "Neujahr: Rimini Offenbach hat am 01.01. geschlossen. Frankfurt (Domstraße 2) ist für euch da. Ab 02.01. sind wir auch in Offenbach wieder am Start.",
+      "en": "New Year's Day: Rimini Offenbach is closed on 1 January. Frankfurt (Domstraße 2) is open for you. From 2 January we're back in Offenbach too."
+    }
+  ]
+}

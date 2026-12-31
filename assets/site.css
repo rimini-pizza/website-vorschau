@@ -1034,3 +1034,9 @@ a.ort-bild:hover img { transform: scale(1.025); }
   .mark, .size { display: inline; }
   .pa-liste li { grid-template-columns: 26px minmax(0, 1fr) auto; }
 }
+
+/* Hinweis zu Sonderöffnungszeiten (seit 31.12.2026), kommt aus hours.json und verschwindet nach dem Enddatum von selbst. */
+.oz-hinweis { background: var(--bg-2); color: var(--fg); border-bottom: 1px solid var(--line); padding: 88px var(--gut, 24px) 14px; font-size: 15px; line-height: 1.45; text-align: center; text-wrap: balance; }
+.oz-hinweis.oz-dunkel { position: fixed; left: 50%; top: 76px; transform: translateX(-50%); z-index: 60; width: max-content; max-width: min(560px, calc(100vw - 32px)); padding: 10px 16px; border: 1px solid rgba(255,255,255,.18); border-radius: 14px; background: rgba(18,16,14,.82); color: #F2F1EE; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 14px; }
+.oz-sonder { font-weight: 600; }
+@media (max-width: 760px) { .oz-hinweis { padding-top: 76px; font-size: 14px; } .oz-hinweis.oz-dunkel { padding: 10px 14px; } }

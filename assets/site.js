@@ -380,5 +380,211 @@ document.documentElement.classList.add('js');
       } else frForm.querySelector('.fr-status').textContent = 'Danke. Wir melden uns persönlich bei dir.';
     });
   }
+
+  /* ---------- 1b. Öffnungszeiten aus hours.json (seit 31.12.2026)
+     hours.json ist die Quelle für reguläre Zeiten, Sonderzeiten nach Datum und Hinweis-Banner.
+     Der Google-Abgleich schreibt diese Datei. Fehlt sie oder ist sie kaputt, gelten die Zeiten im HTML (Fallback).
+     Alle Datumsvergleiche laufen in Europe/Berlin. */
+  var OZ_TAGE = {
+    de: { kurz: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], lang: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'] },
+    en: { kurz: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], lang: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] }
+  };
+  var ozEn = document.documentElement.lang === 'en';
+  function ozDatum(versatzTage) {
+    var p = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(new Date(Date.now() + (versatzTage || 0) * 864e5)).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day;
+  }
+  function ozKurz(d) { return d.slice(8, 10) + '.' + d.slice(5, 7) + '.'; }
+  function ozUrl() {
+    var s = document.querySelector('script[src*="assets/site.js"]');
+    try { return new URL('../hours.json', s ? s.src : location.href).href; } catch (e) { return 'hours.json'; }
+  }
+  function ozGueltig(h) {
+    return h && h.standorte && ['offenbach', 'frankfurt'].every(function (k) {
+      var s = h.standorte[k];
+      return s && Array.isArray(s.zeiten) && s.zeiten.length && s.zeiten.every(function (z) { return typeof z.tag === 'number' && /^\d\d:\d\d$/.test(z.von) && /^\d\d:\d\d$/.test(z.bis); });
+    });
+  }
+  // Wandelt einen Standort aus hours.json in das Format von data-hours um.
+  function ozFuerStatus(s) {
+    var out = [], proTag = {};
+    s.zeiten.forEach(function (z) {
+      var key = z.von + '-' + z.bis;
+      (proTag[key] = proTag[key] || { von: z.von, bis: z.bis, tage: [] }).tage.push(z.tag);
+    });
+    Object.keys(proTag).forEach(function (k) {
+      var g = proTag[k];
+      out.push({ dayOfWeek: g.tage.map(function (t) { return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][t]; }), von: g.von, bis: g.bis });
+    });
+    var proDatum = {};
+    (s.sonder || []).forEach(function (x) {
+      if (!/^\d{4}-\d\d-\d\d$/.test(x.datum || '')) return;
+      (proDatum[x.datum] = proDatum[x.datum] || []).push(x);
+    });
+    Object.keys(proDatum).forEach(function (d) {
+      var liste = proDatum[d], offen = [];
+      liste.forEach(function (x) { (x.zeiten || []).forEach(function (z) { offen.push(z); }); });
+      if (!offen.length) out.push({ datum: d, von: null });
+      offen.forEach(function (z) { out.push({ datum: d, von: z.von, bis: z.bis }); });
+    });
+    return out;
+  }
+  function ozSonderHeute(s, d) {
+    var treffer = (s.sonder || []).filter(function (x) { return x.datum === d; });
+    if (!treffer.length) return null;
+    var z = [];
+    treffer.forEach(function (x) { (x.zeiten || []).forEach(function (y) { z.push(y); }); });
+    return { zeiten: z };
+  }
+  function ozSpanne(z) {
+    return ozEn ? label(z.von) + ' to ' + label(z.bis) : label(z.von) + ' bis ' + label(z.bis) + ' Uhr';
+  }
+  // Reguläre Zeiten als Zeilen, gleiche Zeiten werden zusammengefasst (Mo bis Fr / Sa und So).
+  function ozZeilen(s) {
+    var L = OZ_TAGE[ozEn ? 'en' : 'de'], reihe = [1, 2, 3, 4, 5, 6, 0], proTag = {};
+    reihe.forEach(function (t) { proTag[t] = []; });
+    s.zeiten.forEach(function (z) { if (proTag[z.tag]) proTag[z.tag].push(z); });
+    var sig = function (t) { return proTag[t].map(ozSpanne).sort().join(', ') || '-'; };
+    var gruppen = [];
+    reihe.forEach(function (t, i) {
+      var g = gruppen[gruppen.length - 1];
+      if (g && g.sig === sig(t)) g.tage.push(i); else gruppen.push({ sig: sig(t), tage: [i] });
+    });
+    return gruppen.map(function (g) {
+      var a = reihe[g.tage[0]], b = reihe[g.tage[g.tage.length - 1]], name;
+      if (g.tage.length === 1) name = L.lang[a];
+      else if (g.tage.length === 2) name = L.kurz[a] + (ozEn ? ' and ' : ' und ') + L.kurz[b];
+      else name = L.kurz[a] + ' bis '.replace('bis', ozEn ? 'to' : 'bis') + L.kurz[b];
+      var text = g.sig === '-' ? (ozEn ? 'closed' : 'geschlossen') : g.sig;
+      return { name: name, text: text };
+    });
+  }
+  function ozHeuteText(sp) {
+    if (!sp) return '';
+    if (!sp.zeiten.length) return ozEn ? 'Closed today' : 'Heute geschlossen';
+    return (ozEn ? 'Today ' : 'Heute ') + sp.zeiten.map(ozSpanne).join(', ');
+  }
+  function ozStandortVon(el) {
+    var n = el;
+    for (var i = 0; i < 5 && n && n !== document.body; i++, n = n.parentElement) {
+      var h = n.outerHTML || '';
+      var of = /hafen-offenbach|Hafenallee/.test(h), ff = /kaiserdom-frankfurt|Domstra/.test(h);
+      if (of !== ff) return of ? 'offenbach' : 'frankfurt';
+      if (of && ff) break;
+    }
+    if (el.hasAttribute('data-hours')) {
+      var roh = el.getAttribute('data-hours');
+      if (/"bis":"22:00"/.test(roh)) return 'offenbach';
+      if (/"bis":"21:00"/.test(roh)) return 'frankfurt';
+    }
+    var pfad = location.pathname;
+    if (/hafen-offenbach/.test(pfad)) return 'offenbach';
+    if (/kaiserdom-frankfurt/.test(pfad)) return 'frankfurt';
+    return null;
+  }
+  function ozBr(parent, zeilen) {
+    parent.textContent = '';
+    zeilen.forEach(function (t, i) { if (i) parent.appendChild(document.createElement('br')); parent.appendChild(document.createTextNode(t)); });
+  }
+  function ozAnwenden(h) {
+    var heute = ozDatum(0), jetzt = berlinNow();
+    ['offenbach', 'frankfurt'].forEach(function (k) {
+      var s = h.standorte[k], sp = ozSonderHeute(s, heute), zeilen = ozZeilen(s);
+      var statusDaten = JSON.stringify(ozFuerStatus(s));
+      document.querySelectorAll('[data-hours]').forEach(function (el) {
+        if (ozStandortVon(el) !== k) return;
+        el.setAttribute('data-hours', statusDaten);
+        var st = stateOf(ozFuerStatus(s), jetzt);
+        if (st) { el.textContent = st.t; el.setAttribute('data-state', st.s); }
+        if (sp && !sp.zeiten.length) { el.textContent = ozEn ? 'Closed today' : 'Heute geschlossen'; el.setAttribute('data-state', 'closed'); }
+      });
+      // Sichtbare Wochenzeiten: Menü, Fußzeile, Standortkarten
+      document.querySelectorAll('p, .ort-zeit').forEach(function (p) {
+        if (p.hasAttribute('data-hours') || p.querySelector('a, p, dl')) return;
+        var t = p.textContent.replace(/\s+/g, ' ').trim();
+        if (!/^(Mo bis Fr|Mon to Fri) \d/.test(t)) return;
+        if (ozStandortVon(p) !== k) return;
+        if (!p.hasAttribute('data-oz-original')) p.setAttribute('data-oz-original', p.innerHTML);
+        var texte = zeilen.map(function (z) { return z.name + ' ' + z.text; });
+        if (sp) texte.push(ozHeuteText(sp));
+        ozBr(p, texte);
+        p.classList.toggle('oz-sonder', !!sp);
+      });
+      // Öffnungszeiten-Liste auf den Standortseiten
+      document.querySelectorAll('dl.hours').forEach(function (dl) {
+        if (ozStandortVon(dl) !== k) return;
+        dl.textContent = '';
+        zeilen.forEach(function (z) {
+          var dt = document.createElement('dt'), dd = document.createElement('dd');
+          dt.textContent = z.name; dd.textContent = z.text; dl.appendChild(dt); dl.appendChild(dd);
+        });
+        if (sp) {
+          var dt2 = document.createElement('dt'), dd2 = document.createElement('dd');
+          dt2.textContent = ozKurz(heute); dd2.textContent = sp.zeiten.length ? sp.zeiten.map(ozSpanne).join(', ') : (ozEn ? 'closed' : 'geschlossen');
+          dt2.className = dd2.className = 'oz-sonder';
+          dl.appendChild(dt2); dl.appendChild(dd2);
+        }
+      });
+    });
+    ozBanner(h, heute);
+    ozJsonLd(h);
+  }
+  function ozBanner(h, heute) {
+    var alt = document.querySelector('.oz-hinweis');
+    var n = (h.hinweise || []).filter(function (x) { return x.von <= heute && heute <= x.bis; })[0];
+    if (!n) { if (alt) alt.remove(); return; }
+    var text = ozEn ? (n.en || n.de) : n.de;
+    if (!text) { if (alt) alt.remove(); return; }
+    var el = alt || document.createElement('aside');
+    el.className = 'oz-hinweis' + (document.body.classList.contains('pr') ? ' oz-dunkel' : '');
+    el.setAttribute('role', 'note');
+    el.setAttribute('aria-label', ozEn ? 'Notice on opening hours' : 'Hinweis zu den Öffnungszeiten');
+    el.textContent = text;
+    if (!alt) {
+      var main = document.querySelector('main');
+      if (main && main.parentNode) main.parentNode.insertBefore(el, main); else document.body.appendChild(el);
+    }
+  }
+  // JSON-LD: Sonderzeiten als specialOpeningHoursSpecification, nur heute und künftig.
+  function ozJsonLd(h) {
+    var heute = ozDatum(0);
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (sc) {
+      var data; try { data = JSON.parse(sc.textContent); } catch (e) { return; }
+      var geaendert = false;
+      (function walk(v) {
+        if (!v || typeof v !== 'object') return;
+        if (Array.isArray(v)) return v.forEach(walk);
+        var id = String(v['@id'] || '');
+        var k = /#hafen-offenbach$/.test(id) ? 'offenbach' : /#kaiserdom-frankfurt$/.test(id) ? 'frankfurt' : null;
+        if (k && v.openingHoursSpecification) {
+          var s = h.standorte[k];
+          v.openingHoursSpecification = ozZeilenLd(s);
+          var sonder = [];
+          (s.sonder || []).forEach(function (x) {
+            if (!x.datum || x.datum < heute) return;
+            if (!(x.zeiten || []).length) sonder.push({ '@type': 'OpeningHoursSpecification', validFrom: x.datum, validThrough: x.datum, opens: '00:00', closes: '00:00' });
+            (x.zeiten || []).forEach(function (z) { sonder.push({ '@type': 'OpeningHoursSpecification', validFrom: x.datum, validThrough: x.datum, opens: z.von, closes: z.bis }); });
+          });
+          if (sonder.length) v.specialOpeningHoursSpecification = sonder; else delete v.specialOpeningHoursSpecification;
+          geaendert = true;
+        }
+        Object.keys(v).forEach(function (key) { if (key !== 'openingHoursSpecification' && key !== 'specialOpeningHoursSpecification') walk(v[key]); });
+      })(data);
+      if (geaendert) sc.textContent = JSON.stringify(data);
+    });
+  }
+  function ozZeilenLd(s) {
+    var namen = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], gruppen = {};
+    s.zeiten.forEach(function (z) { var key = z.von + '-' + z.bis; (gruppen[key] = gruppen[key] || { von: z.von, bis: z.bis, tage: [] }).tage.push(namen[z.tag]); });
+    return Object.keys(gruppen).map(function (k) { var g = gruppen[k]; return { '@type': 'OpeningHoursSpecification', dayOfWeek: g.tage, opens: g.von, closes: g.bis }; });
+  }
+  if (window.fetch) {
+    fetch(ozUrl(), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+      if (ozGueltig(h)) { ozAnwenden(h); window.riminiHours = h; }
+    }).catch(function () {});
+  }
+
   onScroll();
 })();
