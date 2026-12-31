@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { NEVER_INDEX, applyRobots } from './apply-geo.mjs';
@@ -27,6 +28,20 @@ for (const rel of NEVER_INDEX) {
   const flipped = applyRobots(rel, withoutBadge.replaceAll('noindex, nofollow', 'index, follow'));
   check(flipped.includes('name="robots" content="noindex, nofollow"'), rel + ' remains noindex without badge');
   check(!flipped.includes('name="robots" content="index, follow"'), rel + ' is not opened without badge');
+}
+
+// The published website is live on the official domain.
+check(existsSync(join(root, 'CNAME')) && read('CNAME').trim() === 'www.pizza-rimini.com', 'CNAME is www.pizza-rimini.com');
+for (const rel of execFileSync('git', ['ls-files', '*.html'], { cwd: root, encoding: 'utf8' }).trim().split('\n')) {
+  const html = read(rel);
+  check(!html.includes('id="vorschau-hinweis"'), rel + ' has no preview banner');
+  if (!NEVER_INDEX.has(rel)) {
+    check(html.includes('name="robots" content="index, follow"'), rel + ' is indexable');
+    check(!/noindex/i.test(html), rel + ' has no preview noindex');
+  }
+}
+if (existsSync(join(root, 'dist'))) {
+  check(existsSync(join(root, 'dist', 'CNAME')) && read('dist/CNAME').trim() === 'www.pizza-rimini.com', 'build includes CNAME');
 }
 
 if (fail.length) {

@@ -38,7 +38,7 @@ check(four.includes('Zur Startseite') && four.includes('Zur Speisekarte'), '404 
 check(four.includes('website-vorschau'), '404 computes preview base');
 check(four.includes('bilder/hafen-bar-tag-quer-1600.jpg'), '404 real photo');
 check(!/rimini-team-ki|ki\.jpg/.test(four), '404 no AI photo');
-check(four.includes('id="vorschau-hinweis"'), '404 preview label');
+check(!four.includes('id="vorschau-hinweis"'), '404 has no preview label');
 check(four.includes('Poppins') || four.includes('site.css'), '404 uses site design');
 
 const dist = join(root, 'dist');
