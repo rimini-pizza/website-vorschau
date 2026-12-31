@@ -6,7 +6,7 @@
   "standorte": {
     "offenbach": {
       "name": "Rimini Offenbach Hafen",
-      "placeId": "",
+      "placeId": "ChIJr-HKZFwPvUcRW-ouGpYnPu8",
       "zeiten": [
         {
           "tag": 1,
@@ -59,7 +59,7 @@
     },
     "frankfurt": {
       "name": "Rimini Frankfurt Dom",
-      "placeId": "",
+      "placeId": "ChIJE0rJCQAPvUcRnEqwy_Yv7DQ",
       "zeiten": [
         {
           "tag": 1,
