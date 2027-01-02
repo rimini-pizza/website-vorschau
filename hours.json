@@ -1,7 +1,7 @@
 {
   "hinweis": "Öffnungszeiten der Rimini-Website. zeiten = reguläre Zeiten. sonder = Ausnahmen nach Datum (Europe/Berlin), zeiten leer = geschlossen. hinweise = Banner, sichtbar von 'von' bis 'bis' (jeweils einschließlich). Wird vom Google-Abgleich (scripts/google-hours.mjs) aktualisiert, solange ein Schlüssel hinterlegt ist.",
   "quelle": "manuell",
-  "aktualisiert": "2026-12-31T18:00:00+01:00",
+  "aktualisiert": "2027-01-02T12:10:00+01:00",
   "zeitzone": "Europe/Berlin",
   "standorte": {
     "offenbach": {
@@ -54,6 +54,11 @@
           "datum": "2027-01-01",
           "zeiten": [],
           "grund": "Neujahr"
+        },
+        {
+          "datum": "2027-01-02",
+          "zeiten": [],
+          "grund": "Ausnahmsweise geschlossen"
         }
       ]
     },
@@ -118,6 +123,12 @@
       "bis": "2027-01-01",
       "de": "Neujahr: Rimini Offenbach hat am 01.01. geschlossen. Frankfurt (Domstraße 2) ist für euch da. Ab 02.01. sind wir auch in Offenbach wieder am Start.",
       "en": "New Year's Day: Rimini Offenbach is closed on 1 January. Frankfurt (Domstraße 2) is open for you. From 2 January we're back in Offenbach too."
+    },
+    {
+      "von": "2027-01-02",
+      "bis": "2027-01-02",
+      "de": "Heute, am 02.01., hat Rimini Offenbach (Hafenallee 39) ausnahmsweise geschlossen. Frankfurt (Domstraße 2) ist ganz normal für euch da.",
+      "en": "Today, 2 January, Rimini Offenbach (Hafenallee 39) is closed as an exception. Frankfurt (Domstraße 2) is open as usual."
     }
   ]
 }
